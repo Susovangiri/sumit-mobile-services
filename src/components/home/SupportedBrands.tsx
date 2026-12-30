@@ -12,7 +12,7 @@ export function SupportedBrands() {
   const track = [...BRAND_LOGOS, ...BRAND_LOGOS, ...BRAND_LOGOS, ...BRAND_LOGOS];
 
   return (
-    <section className="overflow-hidden border-y border-[rgba(45,73,59,0.18)] bg-bg-secondary py-10">
+    <section className="overflow-hidden bg-bg-secondary py-10">
       <div className="container-shell mb-6">
         <p className="text-center text-xs font-semibold tracking-widest text-text-secondary uppercase">
           Devices We Commonly Service

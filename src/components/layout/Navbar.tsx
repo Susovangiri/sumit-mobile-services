@@ -13,10 +13,10 @@ export function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 px-4 pt-1 sm:px-6 lg:px-8">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between rounded-full border border-[rgba(45,73,59,0.2)] bg-[#F3EADB]/90 px-4 shadow-lg shadow-[#0B2219]/10 backdrop-blur-md sm:h-16 sm:px-6">
+    <header className="sticky top-0 z-50 border-b border-[rgba(45,73,59,0.18)] bg-[#F3EADB]/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
-          href="/#hero"
+          href="/"
           className="flex items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-highlight"
         >
           <Image
@@ -43,7 +43,7 @@ export function Navbar() {
                   "rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors",
                   active
                     ? "bg-[#2D493B]/12 text-[#0B2219]"
-                    : "text-[#0B2219]/80 hover:bg-[#2D493B]/10 hover:text-[#0B2219]"
+                    : "text-[#0B2219]/80 hover:bg-[#2D493B]/10 hover:text-[#0B2219]",
                 )}
               >
                 {link.label}
@@ -68,12 +68,16 @@ export function Navbar() {
           aria-label="Toggle navigation menu"
           className="inline-flex items-center justify-center rounded-full border border-[rgba(45,73,59,0.25)] p-2 text-[#0B2219] hover:bg-[#2D493B]/10 lg:hidden"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? (
+            <X className="h-5 w-5" />
+          ) : (
+            <Menu className="h-5 w-5" />
+          )}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="mx-auto mt-2 max-w-7xl rounded-3xl border border-[rgba(45,73,59,0.2)] bg-[#F3EADB]/95 p-4 shadow-xl backdrop-blur-md lg:hidden">
+        <div className="fixed inset-x-0 top-16 bottom-0 z-50 flex min-h-[calc(100dvh-4rem)] flex-col justify-between overflow-y-auto bg-[#FFFFFF] p-6 lg:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile">
             {NAV_LINKS.map((link) => {
               const active =
@@ -89,7 +93,7 @@ export function Navbar() {
                     "rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors",
                     active
                       ? "bg-[#2D493B]/15 text-[#0B2219]"
-                      : "text-[#0B2219]/80 hover:bg-[#2D493B]/10 hover:text-[#0B2219]"
+                      : "text-[#0B2219]/80 hover:bg-[#2D493B]/10 hover:text-[#0B2219]",
                   )}
                 >
                   {link.label}

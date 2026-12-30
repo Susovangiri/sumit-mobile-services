@@ -7,7 +7,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative -mt-20 min-h-[100svh] scroll-mt-16 overflow-hidden bg-bg-primary pt-20 text-text-primary sm:min-h-[740px] lg:min-h-[800px]"
+      className="relative min-h-[calc(100svh-4rem)] scroll-mt-16 overflow-hidden bg-bg-primary text-text-primary sm:min-h-[660px] lg:min-h-[720px]"
     >
       <video
         autoPlay
