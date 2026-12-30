@@ -26,7 +26,7 @@ const STATS = [
 
 export function TrustStats() {
   return (
-    <section className="bg-bg-primary py-8">
+    <section className="relative z-20 bg-bg-primary py-8 md:-mt-36 md:bg-transparent md:pt-0 md:pb-8">
       <div className="container-shell">
         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {STATS.map((item) => {

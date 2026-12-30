@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
@@ -7,6 +6,8 @@ import { SERVICES, getServiceBySlug } from "@/data/services";
 import { BUSINESS_INFO } from "@/data/business";
 import { formatPhoneHref } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+
+export const instant = false;
 
 export function generateStaticParams() {
   return SERVICES.map((service) => ({ slug: service.slug }));
@@ -28,7 +29,7 @@ export async function generateMetadata({
   };
 }
 
-async function ServiceDetailContent({
+export default async function ServiceDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -137,25 +138,5 @@ async function ServiceDetailContent({
         </div>
       </div>
     </section>
-  );
-}
-
-export default function ServiceDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  return (
-    <Suspense
-      fallback={
-        <section className="bg-bg-primary py-14 sm:py-20">
-          <div className="container-shell">
-            <div className="h-64 animate-pulse rounded-3xl bg-bg-secondary" />
-          </div>
-        </section>
-      }
-    >
-      <ServiceDetailContent params={params} />
-    </Suspense>
   );
 }
