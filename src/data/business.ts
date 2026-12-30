@@ -26,9 +26,9 @@ export const BUSINESS_INFO = {
   },
   maps: {
     searchUrl:
-      "https://www.google.com/maps/dir/22.5733159,88.3544347/Sumit+Mobile+Services,+Metro+gate+no-2,+1%2F1+Brindaban+pal+lane,1st+floor,+Shyambazar+5+Point+Crossing,+Kolkata,+West+Bengal+700004/@22.601391,88.3719738,21z/data=!4m10!4m9!1m1!4e1!1m5!1m1!1s0x3a027760ee4b6a71:0x367869866b68262f!2m2!1d88.3720901!2d22.6015158!3e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "https://www.google.com/maps/place/Sumit+Mobile+Services/@22.6024097,88.3730101,18z/data=!4m6!3m5!1s0x3a027760ee4b6a71:0x367869866b68262f!8m2!3d22.6015158!4d88.3720901!16s%2Fg%2F11qmr7xdxl?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
     embedUrl:
-      "https://www.google.com/maps?q=22.6015158,88.3720901&z=19&output=embed",
+      "https://www.google.com/maps?q=Sumit+Mobile+Services,+Shyambazar,+Kolkata&z=18&output=embed",
   },
 } as const;
 

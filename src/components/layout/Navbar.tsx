@@ -21,7 +21,7 @@ export function Navbar() {
 
   const handleHomeClick = () => {
     if (pathname === "/") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
     setMobileOpen(false);
   };
@@ -53,7 +53,7 @@ export function Navbar() {
             value={activeNavValue}
             onChange={(val) => {
               if (val === "/" && pathname === "/") {
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                window.scrollTo({ top: 0, behavior: "auto" });
               } else {
                 router.push(val);
               }

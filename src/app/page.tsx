@@ -16,8 +16,8 @@ export default function HomePage() {
       <MobileBottomBar />
       <TrustStats />
       <SupportedBrands />
-      <ServicesSection />
       <RepairProcess />
+      <ServicesSection />
       <ReviewsSection />
       <FaqSection />
       <LocationSection />

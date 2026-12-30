@@ -367,10 +367,14 @@ export default function RubberSegment({
     release();
     const x = localX(e);
     if (!d.live) {
-      if (Math.abs(x - d.x0) <= SLOP && d.slot !== committed.current) {
-        const from = committed.current;
-        commit(d.slot);
-        travel(from, d.slot);
+      if (Math.abs(x - d.x0) <= SLOP) {
+        if (d.slot !== committed.current) {
+          const from = committed.current;
+          commit(d.slot);
+          travel(from, d.slot);
+        } else {
+          onChange?.(list[d.slot].value, d.slot);
+        }
       } else if (d.onThumb) {
         if (reduce) jumpTo(committed.current);
         else land(committed.current, null, false, false);
