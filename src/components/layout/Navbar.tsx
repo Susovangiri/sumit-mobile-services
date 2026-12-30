@@ -20,7 +20,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[rgba(45,73,59,0.18)] bg-[#F3EADB]/95 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[rgba(45,73,59,0.18)] bg-[#F3EADB]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
@@ -30,10 +30,10 @@ export function Navbar() {
           <Image
             src="/images/logo/Sumit Mobile Green Wave Logo.png"
             alt="Sumit Mobile Services"
-            width={180}
-            height={44}
+            width={260}
+            height={56}
             priority
-            className="h-9 w-auto max-w-[160px] object-contain brightness-110 contrast-110 sm:h-10 sm:max-w-[190px]"
+            className="h-12 w-auto max-w-[220px] object-contain brightness-110 contrast-110 sm:h-14 sm:max-w-[260px]"
           />
         </Link>
 
