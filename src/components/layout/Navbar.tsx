@@ -22,10 +22,10 @@ export function Navbar() {
           <Image
             src="/images/logo/Sumit Mobile Green Wave Logo.png"
             alt="Sumit Mobile Services"
-            width={280}
-            height={72}
+            width={200}
+            height={48}
             priority
-            className="h-14 w-auto origin-left -translate-x-10 translate-y-3 scale-[2.5] object-contain brightness-125 contrast-110 sm:-translate-x-14 sm:scale-[3.0]"
+            className="h-10 w-auto max-w-[180px] object-contain brightness-110 contrast-105 sm:h-11 sm:max-w-[210px]"
           />
         </Link>
 
