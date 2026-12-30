@@ -3,14 +3,21 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, Phone, X } from "lucide-react";
 import { BUSINESS_INFO, NAV_LINKS } from "@/data/business";
 import { cn, formatPhoneHref } from "@/lib/utils";
+import RubberSegment from "@/components/ui/RubberSegment";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
+
+  const activeNavValue =
+    NAV_LINKS.find((link) =>
+      link.href === "/" ? pathname === "/" : pathname.startsWith(link.href)
+    )?.href ?? "/";
 
   const handleHomeClick = () => {
     if (pathname === "/") {
@@ -37,28 +44,30 @@ export function Navbar() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
-          {NAV_LINKS.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={link.href === "/" ? handleHomeClick : undefined}
-                className={cn(
-                  "rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors",
-                  active
-                    ? "bg-[#2D493B]/12 text-[#0B2219]"
-                    : "text-[#0B2219]/80 hover:bg-[#2D493B]/10 hover:text-[#0B2219]",
-                )}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+        <nav className="hidden items-center lg:flex" aria-label="Main">
+          <RubberSegment
+            items={NAV_LINKS.map((link) => ({
+              value: link.href,
+              label: link.label,
+            }))}
+            value={activeNavValue}
+            onChange={(val) => {
+              if (val === "/" && pathname === "/") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              } else {
+                router.push(val);
+              }
+            }}
+            trackColor="#2D493B"
+            thumbColor="#F3EADB"
+            textColor="#F3EADB"
+            activeTextColor="#0B2219"
+            size="md"
+            radius={999}
+            inset={4}
+            equalSlots={false}
+            aria-label="Main navigation"
+          />
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
