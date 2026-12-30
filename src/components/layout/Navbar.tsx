@@ -12,11 +12,19 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
 
+  const handleHomeClick = () => {
+    if (pathname === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    setMobileOpen(false);
+  };
+
   return (
     <header className="sticky top-0 z-50 border-b border-[rgba(45,73,59,0.18)] bg-[#F3EADB]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
+          onClick={handleHomeClick}
           className="flex items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-highlight"
         >
           <Image
@@ -39,6 +47,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={link.href === "/" ? handleHomeClick : undefined}
                 className={cn(
                   "rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors",
                   active
@@ -88,7 +97,11 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={
+                    link.href === "/"
+                      ? handleHomeClick
+                      : () => setMobileOpen(false)
+                  }
                   className={cn(
                     "rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors",
                     active
