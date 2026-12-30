@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Suspense } from "react";
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2, Phone } from "lucide-react";
+import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { SERVICES, getServiceBySlug } from "@/data/services";
 import { BUSINESS_INFO } from "@/data/business";
 import { formatPhoneHref } from "@/lib/utils";
-import { ServiceIcon } from "@/components/shared/ServiceIcon";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 
 export function generateStaticParams() {
@@ -28,7 +28,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ServiceDetailPage({
+async function ServiceDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -41,20 +41,20 @@ export default async function ServiceDetailPage({
   }
 
   return (
-    <section className="bg-bg-primary py-14 sm:py-20">
+    <section className="bg-bg-primary pt-8 pb-16 sm:pt-10 sm:pb-20">
       <div className="container-shell">
-        <Link
-          href="/services"
-          className="inline-flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-neon-highlight"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          All Repair Services
-        </Link>
-
-        <div className="mt-8 grid gap-10 lg:grid-cols-3">
+        <div className="grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[rgba(214,173,101,0.28)] bg-bg-card text-neon-highlight">
-              <ServiceIcon name={service.iconName} className="h-7 w-7" />
+            <div className="relative h-72 w-full overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.2)] bg-bg-secondary sm:h-96">
+              <Image
+                src={service.image}
+                alt={service.title}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                quality={95}
+                className="object-cover"
+              />
             </div>
 
             <h1 className="mt-5 text-3xl font-bold text-text-primary sm:text-4xl">
@@ -138,5 +138,25 @@ export default async function ServiceDetailPage({
         </div>
       </div>
     </section>
+  );
+}
+
+export default function ServiceDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <section className="bg-bg-primary py-14 sm:py-20">
+          <div className="container-shell">
+            <div className="h-64 animate-pulse rounded-3xl bg-bg-secondary" />
+          </div>
+        </section>
+      }
+    >
+      <ServiceDetailContent params={params} />
+    </Suspense>
   );
 }

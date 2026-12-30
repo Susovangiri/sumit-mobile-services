@@ -41,7 +41,7 @@ export function Showcase3DSection() {
           <div className="flex items-center justify-center">
             <div className="overflow-hidden rounded-3xl border border-[rgba(0,255,170,0.25)] bg-bg-primary/70 p-2 shadow-xl shadow-accent-primary/15">
               <Image
-                src="/images/hero/Hero.png"
+                src="/images/services/Motherboard & Chip-Level Repair.png"
                 alt="Component-level smartphone repair at Sumit Mobile Services"
                 width={480}
                 height={480}

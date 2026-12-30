@@ -15,13 +15,10 @@ export default function ContactPage() {
   );
 
   return (
-    <section className="bg-bg-primary py-16 sm:py-20">
+    <section className="bg-bg-primary pt-8 pb-16 sm:pt-10 sm:pb-20">
       <div className="container-shell">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="text-xs font-semibold tracking-widest text-neon-highlight uppercase">
-            Get In Touch
-          </span>
-          <h1 className="mt-2 text-4xl font-bold text-text-primary sm:text-5xl">
+          <h1 className="text-4xl font-bold text-text-primary sm:text-5xl">
             Contact Us
           </h1>
           <p className="mt-4 text-base text-text-secondary">

@@ -1,26 +1,41 @@
-import { Reveal } from "@/components/animations/Reveal";
+import Image from "next/image";
 
-const BRANDS = ["Apple", "Samsung", "OnePlus", "Xiaomi", "Realme"];
+const BRAND_LOGOS = [
+  { name: "Apple", src: "/images/logo/Apple_logo.png" },
+  { name: "Samsung", src: "/images/logo/Samsung_logo.png" },
+  { name: "OnePlus", src: "/images/logo/OnePlus_logo.png" },
+  { name: "Xiaomi", src: "/images/logo/Xiaomi_logo.png" },
+  { name: "Realme", src: "/images/logo/Realme_logo.png" },
+];
 
 export function SupportedBrands() {
+  const track = [...BRAND_LOGOS, ...BRAND_LOGOS, ...BRAND_LOGOS, ...BRAND_LOGOS];
+
   return (
-    <section className="border-y border-[rgba(0,255,170,0.2)] bg-bg-primary py-12">
-      <div className="container-shell">
-        <Reveal>
-          <p className="text-center text-xs font-semibold tracking-widest text-text-secondary uppercase">
-            Devices We Commonly Service
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-4 sm:gap-8">
-            {BRANDS.map((brand) => (
-              <span
-                key={brand}
-                className="rounded-xl border border-[rgba(0,255,170,0.25)] bg-bg-card px-6 py-3 font-heading text-base font-bold tracking-tight text-text-primary shadow-sm sm:text-lg"
-              >
-                {brand}
-              </span>
-            ))}
-          </div>
-        </Reveal>
+    <section className="overflow-hidden border-y border-[rgba(45,73,59,0.18)] bg-bg-secondary py-10">
+      <div className="container-shell mb-6">
+        <p className="text-center text-xs font-semibold tracking-widest text-text-secondary uppercase">
+          Devices We Commonly Service
+        </p>
+      </div>
+
+      <div className="relative overflow-hidden">
+        <div className="animate-marquee-ltr items-center gap-8 sm:gap-12">
+          {track.map((brand, idx) => (
+            <div
+              key={`${brand.name}-${idx}`}
+              className="flex shrink-0 items-center justify-center"
+            >
+              <Image
+                src={brand.src}
+                alt={`${brand.name} logo`}
+                width={240}
+                height={96}
+                className="h-20 w-auto object-contain sm:h-24"
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ export interface ServiceItem {
   title: string;
   shortTitle: string;
   category: "mobile" | "laptop" | "board";
+  image: string;
   iconName:
     | "Smartphone"
     | "Monitor"

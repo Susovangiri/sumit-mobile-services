@@ -6,6 +6,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Mobile Screen & Glass Replacement",
     shortTitle: "Screen & Glass",
     category: "mobile",
+    image: "/images/services/Mobile Screen & Glass Replacement.png",
     iconName: "Smartphone",
     summary:
       "Cracked glass, dead touch, or blacked-out display? Precision screen and front glass replacement for smartphones.",
@@ -30,6 +31,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Green & White Line Display Repair",
     shortTitle: "Green/White Line",
     category: "mobile",
+    image: "/images/services/Green & White Line Display Repair.png",
     iconName: "Monitor",
     summary:
       "Targeted diagnostics and repair for vertical green, pink, or white lines on OLED and AMOLED smartphone screens.",
@@ -53,6 +55,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Battery Replacement",
     shortTitle: "Battery",
     category: "mobile",
+    image: "/images/services/Battery Replacement.png",
     iconName: "BatteryCharging",
     summary:
       "Resolve rapid battery drain, unexpected shutdowns, or swollen cells with safe battery replacement.",
@@ -77,6 +80,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Charging Port Repair",
     shortTitle: "Charging Port",
     category: "mobile",
+    image: "/images/services/Charging Port Repair.png",
     iconName: "PlugZap",
     summary:
       "Fix loose USB-C, Lightning, or micro-USB ports, slow charging, and cable detection issues.",
@@ -101,6 +105,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Water Damage Repair",
     shortTitle: "Water Damage",
     category: "board",
+    image: "/images/services/Water Damage Repair.png",
     iconName: "Droplets",
     summary:
       "Emergency liquid-spill cleaning, corrosion removal, and short-circuit diagnostics for water-damaged devices.",
@@ -125,6 +130,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Software & Network Issues",
     shortTitle: "Software & Network",
     category: "mobile",
+    image: "/images/services/Software & Network Issues.png",
     iconName: "Wifi",
     summary:
       "Fix boot loops, OS crashes, Wi-Fi/Bluetooth drops, and cellular network or SIM detection problems.",
@@ -149,6 +155,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Motherboard & Chip-Level Repair",
     shortTitle: "Motherboard",
     category: "board",
+    image: "/images/services/Motherboard & Chip-Level Repair.png",
     iconName: "Cpu",
     summary:
       "Micro-soldering, IC replacement, and logic-board diagnostics for dead or complex hardware faults.",
@@ -173,6 +180,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Laptop Hardware Repair",
     shortTitle: "Laptop Repair",
     category: "laptop",
+    image: "/images/services/Laptop Hardware Repair.png",
     iconName: "Laptop",
     summary:
       "Laptop screen, keyboard, hinge, fan, SSD/RAM upgrade, and motherboard hardware repairs.",

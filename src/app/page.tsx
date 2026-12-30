@@ -13,9 +13,9 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <SupportedBrands />
       <ServicesSection />
       <WhyChooseUs />
-      <SupportedBrands />
       <RepairProcess />
       <Showcase3DSection />
       <ReviewsSection />

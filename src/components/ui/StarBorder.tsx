@@ -235,7 +235,11 @@ export default function StarBorder({
     clickPulse,
   };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
+
+  useEffect(() => {
+    settingsRef.current = settings;
+    wakeRef.current?.();
+  });
 
   useEffect(() => {
     const root = rootRef.current;
@@ -718,9 +722,7 @@ export default function StarBorder({
     };
   }, []);
 
-  useEffect(() => {
-    wakeRef.current?.();
-  });
+
 
   return (
     <Component

@@ -15,7 +15,7 @@ export default function ReviewsPage() {
   );
 
   return (
-    <section className="bg-bg-primary py-16 sm:py-24">
+    <section className="bg-bg-primary pt-8 pb-16 sm:pt-10 sm:pb-24">
       <div className="container-shell">
         <div className="glass-card mx-auto max-w-3xl rounded-3xl p-8 text-center sm:p-12">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-primary/15 text-neon-highlight">

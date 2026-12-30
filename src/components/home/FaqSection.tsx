@@ -10,14 +10,11 @@ export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQS[0]?.id ?? null);
 
   return (
-    <section className="bg-bg-primary py-16 sm:py-20">
+    <section className="bg-bg-primary pt-8 pb-16 sm:pt-10 sm:pb-20">
       <div className="container-shell">
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-semibold tracking-widest text-neon-highlight uppercase">
-              Common Questions
-            </span>
-            <h2 className="mt-2 text-3xl font-bold text-text-primary sm:text-4xl">
+            <h2 className="text-3xl font-bold text-text-primary sm:text-4xl">
               Frequently Asked Questions
             </h2>
           </div>
