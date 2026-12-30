@@ -41,7 +41,7 @@ async function ServiceDetailContent({
   }
 
   return (
-    <section className="scroll-mt-20 bg-bg-primary pt-8 pb-16 sm:pt-10 sm:pb-20">
+    <section className="scroll-mt-24 bg-bg-primary pt-12 pb-16 sm:pt-14 sm:pb-20">
       <div className="container-shell">
         <div className="grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">

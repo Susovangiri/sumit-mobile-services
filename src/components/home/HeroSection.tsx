@@ -23,15 +23,6 @@ export function HeroSection() {
         />
       </video>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F3EADB]/55 via-[#F3EADB]/15 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg-primary to-transparent"
-      />
-
       <div className="container-shell relative z-10 flex min-h-[calc(100svh-4rem)] items-center py-14 sm:min-h-[660px] sm:py-16 lg:min-h-[720px] lg:py-20">
         <div className="mt-8 max-w-2xl sm:mt-12">
           <h1 className="text-4xl font-bold tracking-tight text-text-primary sm:text-5xl lg:text-6xl">

@@ -13,19 +13,21 @@ export const metadata: Metadata = {
 export default function BookRepairPage() {
   return (
     <div className="bg-bg-primary">
-      <section className="relative -mt-20 flex min-h-[720px] items-center overflow-hidden pt-28 pb-24 sm:min-h-[820px] sm:pt-32">
+      <section className="relative flex flex-col overflow-hidden bg-bg-primary pt-8 pb-12 md:-mt-20 md:min-h-[720px] md:flex-row md:items-center md:pt-32 md:pb-24 lg:min-h-[820px]">
+        {/* Desktop Full-Bleed Background */}
         <Image
           src="/images/hero/Repair Hero.png"
           alt="Book a Repair at Sumit Mobile Services"
           fill
           priority
           unoptimized
-          className="object-cover object-center brightness-110"
+          className="hidden object-cover object-center brightness-110 md:block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F3EADB]/85 via-[#F3EADB]/25 via-45% to-transparent"
+          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#F3EADB]/85 via-[#F3EADB]/25 via-45% to-transparent md:block"
         />
+
         <div className="container-shell relative z-10">
           <div className="max-w-2xl text-left">
             <h1 className="text-4xl font-bold tracking-tight text-text-primary sm:text-5xl lg:text-6xl">
@@ -38,7 +40,20 @@ export default function BookRepairPage() {
               inspection.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            {/* Mobile-only Full Image */}
+            <div className="relative my-6 overflow-hidden rounded-2xl border border-[rgba(45,73,59,0.16)] md:hidden">
+              <Image
+                src="/images/hero/Repair Hero.png"
+                alt="Book a Repair at Sumit Mobile Services"
+                width={800}
+                height={500}
+                priority
+                unoptimized
+                className="h-auto w-full object-contain brightness-110"
+              />
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center gap-3.5 md:mt-7">
               <a
                 href="#booking-form"
                 className="inline-flex items-center justify-center rounded-xl bg-[#2D493B] px-6 py-3.5 text-sm font-semibold text-[#F3EADB] shadow-md shadow-[#2D493B]/20 transition-opacity hover:opacity-90"

@@ -24,14 +24,15 @@ export default function ContactPage() {
 
   return (
     <div className="bg-bg-primary">
-      <section className="relative -mt-20 flex min-h-[680px] items-start overflow-hidden pt-28 pb-24 sm:min-h-[760px] sm:pt-32">
+      <section className="relative flex flex-col overflow-hidden bg-bg-primary pt-8 pb-12 md:-mt-20 md:min-h-[760px] md:flex-row md:items-start md:pt-28 md:pb-24">
+        {/* Desktop Full-Bleed Background */}
         <Image
           src="/images/hero/contact hero.png"
           alt="Contact Sumit Mobile Services"
           fill
           priority
           unoptimized
-          className="object-cover object-center brightness-110"
+          className="hidden object-cover object-center brightness-110 md:block"
         />
         <div className="container-shell relative z-10 grid items-start gap-8 lg:grid-cols-12">
           <div className="text-left lg:col-span-6">
@@ -42,6 +43,19 @@ export default function ContactPage() {
               Visit our Shyambazar shop, call us directly, or send a message on
               WhatsApp.
             </p>
+
+            {/* Mobile-only Full Image */}
+            <div className="relative mt-6 overflow-hidden rounded-2xl border border-[rgba(45,73,59,0.16)] md:hidden">
+              <Image
+                src="/images/hero/contact hero.png"
+                alt="Contact Sumit Mobile Services"
+                width={800}
+                height={500}
+                priority
+                unoptimized
+                className="h-auto w-full object-contain brightness-110"
+              />
+            </div>
           </div>
 
           <div className="flex w-full max-w-xl flex-col justify-between rounded-3xl border border-[rgba(45,73,59,0.28)] bg-[#FFFFFF] p-8 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-[#2D493B] hover:shadow-xl hover:shadow-[#2D493B]/20 sm:min-h-[560px] sm:p-10 lg:col-span-6 lg:ml-auto lg:translate-x-2 xl:translate-x-4">
