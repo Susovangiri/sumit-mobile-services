@@ -114,11 +114,6 @@ export default function AboutPage() {
               than a gadget — it&apos;s your connection to work, family, and
               life.
             </p>
-            <div className="mt-7">
-              <ButtonLink href="/book-repair" variant="primary" size="lg">
-                Book a Repair
-              </ButtonLink>
-            </div>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
@@ -160,9 +155,6 @@ export default function AboutPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3.5 lg:justify-end">
-            <ButtonLink href="/book-repair" variant="primary" size="lg">
-              Book a Repair
-            </ButtonLink>
             <ButtonLink
               href={formatPhoneHref(BUSINESS_INFO.phones.primary)}
               external

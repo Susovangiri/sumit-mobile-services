@@ -51,8 +51,7 @@ async function ServiceDetailContent({
                 alt={service.title}
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 66vw"
-                quality={95}
+                unoptimized
                 className="object-cover"
               />
             </div>
