@@ -15,7 +15,7 @@ export function HeroSection() {
         muted
         playsInline
         preload="auto"
-        className="absolute inset-0 h-full w-full object-cover object-center brightness-110"
+        className="absolute inset-0 h-full w-full object-cover object-center"
       >
         <source
           src="/images/hero/AaLCszzyFrjNDfCTME2L9w-AaLCszzyYA8aXNNCobS1-w.mp4"
@@ -24,7 +24,7 @@ export function HeroSection() {
       </video>
 
       <div className="container-shell relative z-10 flex min-h-[calc(100svh-4rem)] items-center py-14 sm:min-h-[660px] sm:py-16 lg:min-h-[720px] lg:py-20">
-        <div className="mt-8 max-w-2xl sm:mt-12">
+        <div className="mt-8 max-w-2xl rounded-2xl bg-[#F3EADB]/80 p-5 backdrop-blur-md sm:mt-12 md:rounded-none md:bg-transparent md:p-0 md:backdrop-blur-none">
           <h1 className="text-4xl font-bold tracking-tight text-text-primary sm:text-5xl lg:text-6xl">
             Your Device,
             <br />
