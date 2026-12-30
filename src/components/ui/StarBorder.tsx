@@ -584,7 +584,11 @@ export default function StarBorder({
         if (state.lap >= LAP) state.lap = -1;
       }
       state.motion = state.velocity + extra / dt;
-      state.phase = wrap(state.phase + state.velocity * dt + extra, total);
+      if (!engaged && state.lap < 0) {
+        state.phase = wrap((now / 1000) * cruise, total);
+      } else {
+        state.phase = wrap(state.phase + state.velocity * dt + extra, total);
+      }
 
       const pace =
         Math.abs(state.motion) / Math.max(1, Math.abs(total / s.duration));

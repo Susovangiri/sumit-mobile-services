@@ -36,8 +36,7 @@ export function ServicesSection() {
                       src={service.image}
                       alt={service.title}
                       fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      quality={95}
+                      unoptimized
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                     />
                     <div

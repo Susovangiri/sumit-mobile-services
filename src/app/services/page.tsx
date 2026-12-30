@@ -66,8 +66,7 @@ export default function ServicesPage() {
                 src={featuredWide.image}
                 alt={featuredWide.title}
                 fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                quality={95}
+                unoptimized
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
@@ -98,8 +97,7 @@ export default function ServicesPage() {
                 src={featuredTall.image}
                 alt={featuredTall.title}
                 fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                quality={95}
+                unoptimized
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
@@ -123,8 +121,7 @@ export default function ServicesPage() {
                 src={bentoLeft.image}
                 alt={bentoLeft.title}
                 fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                quality={95}
+                unoptimized
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
@@ -148,8 +145,7 @@ export default function ServicesPage() {
                 src={bentoGreen.image}
                 alt={bentoGreen.title}
                 fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                quality={95}
+                unoptimized
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
@@ -191,8 +187,7 @@ export default function ServicesPage() {
                 src={remaining[0].image}
                 alt={remaining[0].title}
                 fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                quality={95}
+                unoptimized
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
@@ -223,8 +218,7 @@ export default function ServicesPage() {
                 src={remaining[2].image}
                 alt={remaining[2].title}
                 fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                quality={95}
+                unoptimized
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
@@ -248,8 +242,7 @@ export default function ServicesPage() {
                 src={remaining[1].image}
                 alt={remaining[1].title}
                 fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                quality={95}
+                unoptimized
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
@@ -273,8 +266,7 @@ export default function ServicesPage() {
                 src={remaining[3].image}
                 alt={remaining[3].title}
                 fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                quality={95}
+                unoptimized
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
