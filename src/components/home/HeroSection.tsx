@@ -1,44 +1,13 @@
-import {
-  ArrowRight,
-  MapPin,
-  MessageSquare,
-  Phone,
-  Smartphone,
-  Star,
-} from "lucide-react";
+import { Phone } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import { formatPhoneHref } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import StarBorder from "@/components/ui/StarBorder";
-
-const HERO_STATS = [
-  {
-    icon: Star,
-    value: "4.6 Google Rating",
-    label: "Verify before publishing",
-  },
-  {
-    icon: MessageSquare,
-    value: "1,000+ Reviews",
-    label: "Verify before publishing",
-  },
-  {
-    icon: MapPin,
-    value: "Shyambazar, Kolkata",
-    label: "Near Metro Gate No. 2",
-  },
-  {
-    icon: Smartphone,
-    value: "Mobile & Laptop Repair",
-    label: "Hardware & chip-level",
-  },
-];
 
 export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-[600px] scroll-mt-16 overflow-hidden bg-bg-primary text-text-primary sm:min-h-[660px] lg:min-h-[720px]"
+      className="relative -mt-20 min-h-[100svh] scroll-mt-16 overflow-hidden bg-bg-primary pt-20 text-text-primary sm:min-h-[740px] lg:min-h-[800px]"
     >
       <video
         autoPlay
@@ -56,70 +25,58 @@ export function HeroSection() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FAF3E8]/55 via-[#FAF3E8]/15 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F3EADB]/55 via-[#F3EADB]/15 to-transparent"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg-primary to-transparent"
       />
 
-      <div className="container-shell relative z-10 flex min-h-[600px] flex-col justify-between py-14 sm:min-h-[660px] sm:py-16 lg:min-h-[720px] lg:py-20">
+      <div className="container-shell relative z-10 flex min-h-[calc(100svh-4rem)] items-center py-14 sm:min-h-[660px] sm:py-16 lg:min-h-[720px] lg:py-20">
         <div className="mt-8 max-w-2xl sm:mt-12">
           <h1 className="text-4xl font-bold tracking-tight text-text-primary sm:text-5xl lg:text-6xl">
-            Expert Mobile &amp; Laptop Repair,{" "}
-            <span className="text-[#126B55]">Done Right.</span>
+            Your Device,
+            <br />
+            <span className="text-[#2D493B]">Our Expertise.</span>
           </h1>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-8 hidden flex-wrap items-center gap-3.5 md:flex">
             <ButtonLink href="/book-repair" variant="primary" size="lg">
               Book a Repair
-              <ArrowRight className="h-4 w-4" />
             </ButtonLink>
-          </div>
-
-          <div className="mt-8 inline-flex flex-wrap items-center gap-4 rounded-2xl border border-[rgba(15,61,46,0.18)] bg-bg-card/80 px-4 py-3 text-sm text-text-secondary backdrop-blur-md">
             <a
               href={formatPhoneHref(BUSINESS_INFO.phones.primary)}
-              className="inline-flex items-center gap-2 font-semibold text-text-primary transition-colors hover:text-neon-highlight"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF5E00] px-6 py-3.5 text-base font-semibold text-[#FFFFFF] shadow-lg shadow-[#FF5E00]/45 transition-opacity hover:opacity-95"
             >
-              <Phone className="h-4 w-4 text-accent-primary" />
+              <Phone className="h-4 w-4" />
               {BUSINESS_INFO.phones.primary}
             </a>
-            <span className="text-[rgba(15,61,46,0.25)]">|</span>
+          </div>
+
+          <div className="mt-6 inline-flex flex-wrap items-center gap-3 rounded-2xl border border-[rgba(45,73,59,0.2)] bg-bg-card/80 px-4 py-2.5 text-sm text-text-secondary backdrop-blur-md">
             <span>{BUSINESS_INFO.hours.weekdays}</span>
           </div>
         </div>
+      </div>
 
-        <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {HERO_STATS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <StarBorder
-                key={item.value}
-                as="div"
-                theme="dark"
-                color="#ffffff"
-                trailColor="#ffffff"
-                backgroundColor="rgba(15, 61, 46, 0.85)"
-                borderColor="rgba(255, 255, 255, 0.16)"
-                radius={16}
-                thickness={2}
-                glow={0.9}
-                duration={4}
-                className="w-full !justify-start !p-4 backdrop-blur-md"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3EADB]/15 text-[#F3EADB]">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <div className="text-left">
-                  <p className="font-heading text-sm font-bold text-[#F3EADB] sm:text-base">
-                    {item.value}
-                  </p>
-                  <p className="text-xs text-[#F3EADB]/80">{item.label}</p>
-                </div>
-              </StarBorder>
-            );
-          })}
+      {/* Mobile Bottom Action Buttons */}
+      <div className="absolute inset-x-0 bottom-5 z-30 mx-auto max-w-md px-4 md:hidden">
+        <div className="grid grid-cols-2 gap-3">
+          <a
+            href={formatPhoneHref(BUSINESS_INFO.phones.primary)}
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#FF5E00] px-3 py-3 text-xs font-semibold text-[#FFFFFF] shadow-lg shadow-[#FF5E00]/40 transition-opacity active:opacity-95"
+          >
+            <Phone className="h-4 w-4 shrink-0" />
+            <span>{BUSINESS_INFO.phones.primary}</span>
+          </a>
+          <ButtonLink
+            href="/book-repair"
+            variant="primary"
+            size="md"
+            className="w-full py-3 text-xs"
+          >
+            Book a Repair
+          </ButtonLink>
         </div>
       </div>
     </section>

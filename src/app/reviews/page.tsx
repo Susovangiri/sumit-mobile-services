@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ExternalLink, MessageCircle, Star } from "lucide-react";
+import { MessageCircle, Star } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import { formatWhatsAppUrl } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -15,7 +15,7 @@ export default function ReviewsPage() {
   );
 
   return (
-    <section className="bg-bg-primary pt-8 pb-16 sm:pt-10 sm:pb-24">
+    <section className="scroll-mt-20 bg-bg-primary pt-10 pb-16 sm:pt-12 sm:pb-24">
       <div className="container-shell">
         <div className="glass-card mx-auto max-w-3xl rounded-3xl p-8 text-center sm:p-12">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-primary/15 text-neon-highlight">
@@ -29,21 +29,12 @@ export default function ReviewsPage() {
             Customer Reviews
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-text-secondary">
-            We do not display unverified or fabricated testimonials. You can
-            read genuine customer reviews for {BUSINESS_INFO.name} directly on
-            our Google Maps profile.
+            We value honest, transparent service at our Shyambazar bench. Have
+            a question or want to share feedback with {BUSINESS_INFO.name}?
+            Reach out to us directly on WhatsApp.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <ButtonLink
-              href={BUSINESS_INFO.maps.searchUrl}
-              external
-              variant="primary"
-              size="lg"
-            >
-              View Google Reviews
-              <ExternalLink className="h-4 w-4" />
-            </ButtonLink>
             <ButtonLink
               href={whatsappUrl}
               external

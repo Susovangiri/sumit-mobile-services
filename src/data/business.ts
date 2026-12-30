@@ -19,15 +19,16 @@ export const BUSINESS_INFO = {
     secondary: "+91 85839 02379",
     secondaryRaw: "918583902379",
   },
+  email: "sumitmobilesalesandservices@gmail.com",
   hours: {
     weekdays: "Monday – Saturday: 11:00 AM – 8:00 PM",
     sunday: "Sunday: 12:00 PM – 5:00 PM",
   },
   maps: {
     searchUrl:
-      "https://www.google.com/maps/search/?api=1&query=1%2F1+Brindaban+Pal+Lane+Shyambazar+Kolkata+700004",
+      "https://www.google.com/maps/dir/22.5733159,88.3544347/Sumit+Mobile+Services,+Metro+gate+no-2,+1%2F1+Brindaban+pal+lane,1st+floor,+Shyambazar+5+Point+Crossing,+Kolkata,+West+Bengal+700004/@22.601391,88.3719738,21z/data=!4m10!4m9!1m1!4e1!1m5!1m1!1s0x3a027760ee4b6a71:0x367869866b68262f!2m2!1d88.3720901!2d22.6015158!3e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
     embedUrl:
-      "https://www.google.com/maps?q=Shyambazar+5+Point+Crossing+Kolkata+700004&output=embed",
+      "https://www.google.com/maps?q=22.6015158,88.3720901&z=19&output=embed",
   },
 } as const;
 

@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
-import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from "lucide-react";
+import Image from "next/image";
+import {
+  Clock,
+  ExternalLink,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import { formatPhoneHref, formatWhatsAppUrl } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -15,21 +23,29 @@ export default function ContactPage() {
   );
 
   return (
-    <section className="bg-bg-primary pt-8 pb-16 sm:pt-10 sm:pb-20">
-      <div className="container-shell">
-        <div className="mx-auto max-w-2xl text-center">
-          <h1 className="text-4xl font-bold text-text-primary sm:text-5xl">
-            Contact Us
-          </h1>
-          <p className="mt-4 text-base text-text-secondary">
-            Visit our Shyambazar shop, call us directly, or send a message on
-            WhatsApp.
-          </p>
-        </div>
+    <div className="bg-bg-primary">
+      <section className="relative -mt-20 flex min-h-[680px] items-start overflow-hidden pt-28 pb-24 sm:min-h-[760px] sm:pt-32">
+        <Image
+          src="/images/hero/contact hero.png"
+          alt="Contact Sumit Mobile Services"
+          fill
+          priority
+          unoptimized
+          className="object-cover object-center brightness-110"
+        />
+        <div className="container-shell relative z-10 grid items-start gap-8 lg:grid-cols-12">
+          <div className="text-left lg:col-span-6">
+            <h1 className="text-4xl font-bold text-text-primary sm:text-5xl">
+              Contact Us
+            </h1>
+            <p className="mt-4 max-w-xl text-base font-semibold text-[#2D493B] sm:text-lg">
+              Visit our Shyambazar shop, call us directly, or send a message on
+              WhatsApp.
+            </p>
+          </div>
 
-        <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-2">
-          <div className="glass-card flex flex-col justify-between rounded-3xl p-8">
-            <div className="space-y-6 text-sm text-text-secondary">
+          <div className="flex w-full max-w-xl flex-col justify-between rounded-3xl border border-[rgba(45,73,59,0.28)] bg-[#FFFFFF] p-8 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-[#2D493B] hover:shadow-xl hover:shadow-[#2D493B]/20 sm:min-h-[560px] sm:p-10 lg:col-span-6 lg:ml-auto lg:translate-x-2 xl:translate-x-4">
+            <div className="space-y-5 text-sm text-text-secondary">
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
                 <div>
@@ -60,6 +76,41 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
+                <div className="min-w-0">
+                  <p className="font-semibold text-text-primary">Email</p>
+                  <a
+                    href={`mailto:${BUSINESS_INFO.email}`}
+                    className="mt-0.5 inline-block break-all font-medium text-text-primary hover:text-neon-highlight"
+                  >
+                    {BUSINESS_INFO.email}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary"
+                >
+                  <path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.908 1.448 5.503 3.713 7.204V22l3.402-1.868c.91.252 1.874.388 2.885.388 5.523 0 10-4.145 10-9.277C22 6.145 17.523 2 12 2zm1.005 12.467l-2.548-2.717-4.97 2.717 5.467-5.803 2.61 2.717 4.908-2.717-5.467 5.803z" />
+                </svg>
+                <div>
+                  <p className="font-semibold text-text-primary">Messenger</p>
+                  <a
+                    href="https://m.me/SUMITMOBILESALESANDSERVICE"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 inline-block font-medium text-text-primary hover:text-neon-highlight"
+                  >
+                    Sumit Mobile Service
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
                 <Clock className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
                 <div>
                   <p className="font-semibold text-text-primary">
@@ -71,7 +122,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href={whatsappUrl} external variant="primary" size="md">
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp Us
@@ -87,18 +138,52 @@ export default function ContactPage() {
               </ButtonLink>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="min-h-[360px] overflow-hidden rounded-3xl border border-[rgba(214,173,101,0.28)] bg-bg-card">
-            <iframe
-              title="Sumit Mobile Services Shyambazar Location"
-              src={BUSINESS_INFO.maps.embedUrl}
-              className="h-full min-h-[360px] w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+      <section className="scroll-mt-20 py-14 sm:py-16">
+        <div className="container-shell">
+          <div className="glass-card rounded-3xl p-4 sm:p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1">
+              <div>
+                <h2 className="font-heading text-xl font-bold text-text-primary sm:text-2xl">
+                  Find Us in Shyambazar
+                </h2>
+                <p className="text-xs text-text-secondary sm:text-sm">
+                  {BUSINESS_INFO.address.full}
+                </p>
+              </div>
+              <ButtonLink
+                href={BUSINESS_INFO.maps.searchUrl}
+                external
+                variant="primary"
+                size="sm"
+              >
+                Open in Google Maps
+                <ExternalLink className="h-3.5 w-3.5" />
+              </ButtonLink>
+            </div>
+            <div className="relative min-h-[420px] w-full overflow-hidden rounded-2xl border border-[rgba(45,73,59,0.2)] bg-bg-card">
+              <a
+                href={BUSINESS_INFO.maps.searchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-lg bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#1a73e8] shadow-md transition-colors hover:bg-slate-50"
+              >
+                Sumit Mobile Services, Shyambazar
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+              <iframe
+                title="Sumit Mobile Services Shyambazar Location"
+                src={BUSINESS_INFO.maps.embedUrl}
+                className="h-full min-h-[420px] w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Clock, MapPin, Phone } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import { formatPhoneHref } from "@/lib/utils";
@@ -11,71 +12,130 @@ export const metadata: Metadata = {
 
 export default function BookRepairPage() {
   return (
-    <section className="bg-bg-primary pt-8 pb-16 sm:pt-10 sm:pb-20">
-      <div className="container-shell">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="text-xs font-semibold tracking-widest text-neon-highlight uppercase">
-            Repair Enquiry
-          </span>
-          <h1 className="mt-2 text-4xl font-bold text-text-primary sm:text-5xl">
-            Book a Repair
-          </h1>
-          <p className="mt-4 text-base text-text-secondary">
-            Share your device model and issue, or walk in directly during our
-            Shyambazar shop hours.
-          </p>
-        </div>
+    <div className="bg-bg-primary">
+      <section className="relative -mt-20 flex min-h-[720px] items-center overflow-hidden pt-28 pb-24 sm:min-h-[820px] sm:pt-32">
+        <Image
+          src="/images/hero/Repair Hero.png"
+          alt="Book a Repair at Sumit Mobile Services"
+          fill
+          priority
+          unoptimized
+          className="object-cover object-center brightness-110"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F3EADB]/85 via-[#F3EADB]/25 via-45% to-transparent"
+        />
+        <div className="container-shell relative z-10">
+          <div className="max-w-2xl text-left">
+            <h1 className="text-4xl font-bold tracking-tight text-text-primary sm:text-5xl lg:text-6xl">
+              Book Your Device{" "}
+              <span className="text-[#2D493B]">Repair Today.</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
+              Share your smartphone or laptop model and issue, or walk in
+              directly during our Shyambazar shop hours for a clear bench
+              inspection.
+            </p>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <BookingForm />
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#booking-form"
+                className="inline-flex items-center justify-center rounded-xl bg-[#2D493B] px-6 py-3.5 text-sm font-semibold text-[#F3EADB] shadow-md shadow-[#2D493B]/20 transition-opacity hover:opacity-90"
+              >
+                Book a Repair
+              </a>
+              <a
+                href="/services"
+                className="inline-flex items-center justify-center rounded-xl border border-[rgba(45,73,59,0.3)] bg-[#FFFFFF]/90 px-6 py-3.5 text-sm font-semibold text-text-primary transition-colors hover:border-[#2D493B] hover:bg-[#FFFFFF]"
+              >
+                Explore Services
+              </a>
+            </div>
+
+            <div className="mt-8 grid max-w-xl gap-3.5 sm:grid-cols-3">
+              <div className="rounded-2xl border border-[rgba(45,73,59,0.16)] bg-[#FFFFFF]/90 p-4 shadow-sm backdrop-blur-md">
+                <p className="font-heading text-lg font-bold text-text-primary">
+                  Shyambazar
+                </p>
+                <p className="text-xs font-semibold text-[#2D493B]">
+                  Near Metro Gate No. 2
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[rgba(45,73,59,0.16)] bg-[#FFFFFF]/90 p-4 shadow-sm backdrop-blur-md">
+                <p className="font-heading text-lg font-bold text-text-primary">
+                  Mon – Sat
+                </p>
+                <p className="text-xs font-semibold text-[#2D493B]">
+                  11:00 AM – 8:00 PM
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[rgba(45,73,59,0.16)] bg-[#FFFFFF]/90 p-4 shadow-sm backdrop-blur-md">
+                <p className="font-heading text-lg font-bold text-text-primary">
+                  WhatsApp
+                </p>
+                <p className="text-xs font-semibold text-[#2D493B]">
+                  Quick Enquiry
+                </p>
+              </div>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <aside className="glass-card flex h-fit flex-col gap-6 rounded-3xl p-7 text-sm text-text-secondary">
-            <h2 className="font-heading text-xl font-bold text-text-primary">
-              Shop Details
-            </h2>
-
-            <div className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
-              <div>
-                <p className="font-semibold text-text-primary">Address</p>
-                <p className="mt-0.5">{BUSINESS_INFO.address.full}</p>
-              </div>
+      <section id="booking-form" className="scroll-mt-24 py-14 sm:py-16">
+        <div className="container-shell">
+          <div className="grid gap-8 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <BookingForm />
             </div>
 
-            <div className="flex items-start gap-3">
-              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
-              <div>
-                <p className="font-semibold text-text-primary">Hours</p>
-                <p className="mt-0.5">{BUSINESS_INFO.hours.weekdays}</p>
-                <p>{BUSINESS_INFO.hours.sunday}</p>
-              </div>
-            </div>
+            <aside className="glass-card flex h-fit flex-col gap-6 rounded-3xl p-7 text-sm text-text-secondary">
+              <h2 className="font-heading text-xl font-bold text-text-primary">
+                Shop Details
+              </h2>
 
-            <div className="flex items-start gap-3">
-              <Phone className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
-              <div>
-                <p className="font-semibold text-text-primary">Call Us</p>
-                <div className="mt-0.5 flex flex-col gap-1">
-                  <a
-                    href={formatPhoneHref(BUSINESS_INFO.phones.primary)}
-                    className="font-medium text-text-primary hover:text-neon-highlight"
-                  >
-                    {BUSINESS_INFO.phones.primary}
-                  </a>
-                  <a
-                    href={formatPhoneHref(BUSINESS_INFO.phones.secondary)}
-                    className="font-medium text-text-primary hover:text-neon-highlight"
-                  >
-                    {BUSINESS_INFO.phones.secondary}
-                  </a>
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
+                <div>
+                  <p className="font-semibold text-text-primary">Address</p>
+                  <p className="mt-0.5">{BUSINESS_INFO.address.full}</p>
                 </div>
               </div>
-            </div>
-          </aside>
+
+              <div className="flex items-start gap-3">
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
+                <div>
+                  <p className="font-semibold text-text-primary">Hours</p>
+                  <p className="mt-0.5">{BUSINESS_INFO.hours.weekdays}</p>
+                  <p>{BUSINESS_INFO.hours.sunday}</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
+                <div>
+                  <p className="font-semibold text-text-primary">Call Us</p>
+                  <div className="mt-0.5 flex flex-col gap-1">
+                    <a
+                      href={formatPhoneHref(BUSINESS_INFO.phones.primary)}
+                      className="font-medium text-text-primary hover:text-neon-highlight"
+                    >
+                      {BUSINESS_INFO.phones.primary}
+                    </a>
+                    <a
+                      href={formatPhoneHref(BUSINESS_INFO.phones.secondary)}
+                      className="font-medium text-text-primary hover:text-neon-highlight"
+                    >
+                      {BUSINESS_INFO.phones.secondary}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

@@ -1,55 +1,75 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Plus, X } from "lucide-react";
 import { FAQS } from "@/data/faqs";
-import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/animations/Reveal";
 
 export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQS[0]?.id ?? null);
 
   return (
-    <section className="bg-bg-primary pt-8 pb-16 sm:pt-10 sm:pb-20">
+    <section className="scroll-mt-20 bg-bg-primary pt-10 pb-16 sm:pt-12 sm:pb-20">
       <div className="container-shell">
-        <Reveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold text-text-primary sm:text-4xl">
-              Frequently Asked Questions
-            </h2>
-          </div>
-        </Reveal>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <Reveal className="flex flex-col justify-between lg:col-span-4">
+            <div>
+              <span className="text-xs font-semibold tracking-widest text-text-secondary uppercase">
+                FAQ
+              </span>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
+                Let&apos;s Explore Ways We Can Assist You
+              </h2>
+            </div>
 
-        <div className="mx-auto mt-10 max-w-3xl space-y-3">
-          {FAQS.map((faq) => {
-            const isOpen = openId === faq.id;
-            return (
-              <div
-                key={faq.id}
-                className="glass-card overflow-hidden rounded-2xl"
+            <div className="mt-10 rounded-2xl bg-[#2D493B] p-6 text-[#F3EADB] shadow-lg shadow-[#2D493B]/20">
+              <h3 className="font-heading text-lg font-bold text-[#F3EADB]">
+                Need Device Diagnostics?
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#F3EADB]/80">
+                Share your mobile or laptop issue with our Shyambazar bench for
+                a clear inspection.
+              </p>
+              <Link
+                href="/book-repair"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[#F3EADB]/45 px-4 py-2 text-xs font-semibold text-[#F3EADB] transition-colors hover:bg-[#F3EADB] hover:text-[#2D493B]"
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenId(isOpen ? null : faq.id)}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-heading text-base font-semibold text-text-primary transition-colors hover:bg-bg-card/80"
-                >
-                  <span>{faq.question}</span>
-                  <ChevronDown
-                    className={cn(
-                      "h-5 w-5 shrink-0 text-accent-primary transition-transform duration-200",
-                      isOpen && "rotate-180"
+                Book a Repair
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="lg:col-span-8">
+            <div className="divide-y divide-[rgba(45,73,59,0.16)] border-b border-[rgba(45,73,59,0.16)]">
+              {FAQS.map((faq) => {
+                const isOpen = openId === faq.id;
+                return (
+                  <div key={faq.id} className="py-5">
+                    <button
+                      type="button"
+                      onClick={() => setOpenId(isOpen ? null : faq.id)}
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between gap-4 text-left font-heading text-base font-semibold text-text-primary transition-colors hover:text-[#2D493B] sm:text-lg"
+                    >
+                      <span>{faq.question}</span>
+                      {isOpen ? (
+                        <X className="h-5 w-5 shrink-0 text-text-secondary" />
+                      ) : (
+                        <Plus className="h-5 w-5 shrink-0 text-text-secondary" />
+                      )}
+                    </button>
+                    {isOpen && (
+                      <p className="mt-3 pr-8 text-sm leading-relaxed text-text-secondary">
+                        {faq.answer}
+                      </p>
                     )}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="border-t border-[rgba(0,255,170,0.2)] px-6 py-4 text-sm leading-relaxed text-text-secondary">
-                    {faq.answer}
                   </div>
-                )}
-              </div>
-            );
-          })}
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

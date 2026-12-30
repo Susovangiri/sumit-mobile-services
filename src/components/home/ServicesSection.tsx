@@ -26,7 +26,7 @@ export function ServicesSection() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((service, idx) => (
             <Reveal key={service.slug} delay={idx * 0.04}>
-              <article className="glass-card group flex h-full flex-col justify-between overflow-hidden rounded-2xl transition-all duration-200 hover:-translate-y-1 hover:border-neon-highlight/50 hover:shadow-lg hover:shadow-accent-primary/15">
+              <article className="glass-card group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[rgba(45,73,59,0.18)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#2D493B] hover:shadow-xl hover:shadow-[#2D493B]/20">
                 <div>
                   <Link
                     href={`/services/${service.slug}`}
@@ -38,7 +38,11 @@ export function ServicesSection() {
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       quality={95}
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2D493B]/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                     />
                   </Link>
                   <div className="p-6 pb-0">

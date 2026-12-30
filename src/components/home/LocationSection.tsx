@@ -1,4 +1,4 @@
-import { Clock, ExternalLink, MapPin, Phone } from "lucide-react";
+import { Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import { formatPhoneHref } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -25,6 +25,19 @@ export function LocationSection() {
                     <div>
                       <p className="font-semibold text-text-primary">Address</p>
                       <p className="mt-0.5">{BUSINESS_INFO.address.full}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
+                    <div>
+                      <p className="font-semibold text-text-primary">Email</p>
+                      <a
+                        href={`mailto:${BUSINESS_INFO.email}`}
+                        className="mt-0.5 inline-block font-medium text-text-primary hover:text-neon-highlight"
+                      >
+                        {BUSINESS_INFO.email}
+                      </a>
                     </div>
                   </div>
 
@@ -76,7 +89,16 @@ export function LocationSection() {
             </div>
           </Reveal>
 
-          <div className="min-h-[340px] overflow-hidden rounded-3xl border border-[rgba(0,255,170,0.25)] bg-bg-card">
+          <div className="relative min-h-[340px] overflow-hidden rounded-3xl border border-[rgba(0,255,170,0.25)] bg-bg-card">
+            <a
+              href={BUSINESS_INFO.maps.searchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-lg bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#1a73e8] shadow-md transition-colors hover:bg-slate-50"
+            >
+              Sumit Mobile Services, Shyambazar
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
             <iframe
               title="Sumit Mobile Services Shyambazar Location"
               src={BUSINESS_INFO.maps.embedUrl}

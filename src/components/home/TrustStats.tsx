@@ -1,5 +1,5 @@
 import { MapPin, MessageSquare, Smartphone, Star } from "lucide-react";
-import { Reveal } from "@/components/animations/Reveal";
+import StarBorder from "@/components/ui/StarBorder";
 
 const STATS = [
   {
@@ -26,25 +26,36 @@ const STATS = [
 
 export function TrustStats() {
   return (
-    <section className="border-y border-[rgba(0,255,170,0.2)] bg-bg-secondary py-10">
+    <section className="border-y border-[rgba(45,73,59,0.18)] bg-bg-primary py-8">
       <div className="container-shell">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {STATS.map((item, idx) => {
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          {STATS.map((item) => {
             const Icon = item.icon;
             return (
-              <Reveal key={item.value} delay={idx * 0.05}>
-                <div className="glass-card flex items-center gap-4 rounded-2xl p-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-primary/15 text-neon-highlight">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="font-heading text-base font-bold text-text-primary">
-                      {item.value}
-                    </p>
-                    <p className="text-xs text-text-secondary">{item.label}</p>
-                  </div>
+              <StarBorder
+                key={item.value}
+                as="div"
+                theme="dark"
+                color="#ffffff"
+                trailColor="#ffffff"
+                backgroundColor="rgba(45, 73, 59, 0.88)"
+                borderColor="rgba(243, 234, 219, 0.25)"
+                radius={16}
+                thickness={2}
+                glow={0.9}
+                duration={4}
+                className="w-full !justify-start !p-4 backdrop-blur-md"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3EADB]/15 text-[#F3EADB]">
+                  <Icon className="h-5 w-5" />
                 </div>
-              </Reveal>
+                <div className="text-left">
+                  <p className="font-heading text-sm font-bold text-[#F3EADB] sm:text-base">
+                    {item.value}
+                  </p>
+                  <p className="text-xs text-[#F3EADB]/80">{item.label}</p>
+                </div>
+              </StarBorder>
             );
           })}
         </div>

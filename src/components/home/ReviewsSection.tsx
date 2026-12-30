@@ -1,4 +1,4 @@
-import { ExternalLink, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Reveal } from "@/components/animations/Reveal";
@@ -16,19 +16,11 @@ export function ReviewsSection() {
               Customer Reviews
             </h2>
             <p className="mt-3 text-base text-text-secondary">
-              Read verified customer feedback for {BUSINESS_INFO.name} directly
-              on Google Maps.
+              Have a question or want to share feedback with{" "}
+              {BUSINESS_INFO.name}? Visit our Reviews page or message us
+              directly.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <ButtonLink
-                href={BUSINESS_INFO.maps.searchUrl}
-                external
-                variant="primary"
-                size="lg"
-              >
-                View Google Reviews
-                <ExternalLink className="h-4 w-4" />
-              </ButtonLink>
               <ButtonLink href="/reviews" variant="outline" size="lg">
                 Reviews Page
               </ButtonLink>
