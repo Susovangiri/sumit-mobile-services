@@ -18,7 +18,7 @@ export function HeroSection() {
         className="absolute inset-0 h-full w-full object-cover object-center"
       >
         <source
-          src="/images/hero/AaLCszzyFrjNDfCTME2L9w-AaLCszzyYA8aXNNCobS1-w.mp4"
+          src="/images/hero/home hero.mp4"
           type="video/mp4"
         />
       </video>
