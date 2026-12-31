@@ -18,7 +18,7 @@ export function HeroSection() {
         className="absolute inset-0 h-full w-full object-cover object-center"
       >
         <source
-          src="/images/hero/Smartphone_commercial_animation_…_c4b4a48f.mp4"
+          src="/images/hero/Smartphone_commercial_animation_…_c4b4a48f-removed.mp4"
           type="video/mp4"
         />
       </video>
