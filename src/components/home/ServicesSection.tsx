@@ -1,24 +1,28 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SERVICES } from "@/data/services";
 import { Reveal } from "@/components/animations/Reveal";
+import { useLanguage } from "@/context/LanguageContext";
+import { UI_TEXT, SERVICES_BN, t } from "@/data/translations";
 
 export function ServicesSection() {
+  const { lang, isBn } = useLanguage();
   return (
     <section className="bg-bg-primary py-16 sm:py-20">
       <div className="container-shell">
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-xs font-semibold tracking-widest text-neon-highlight uppercase">
-              Our Expertise
+              {t(UI_TEXT.servicesSection.eyebrow, lang)}
             </span>
             <h2 className="mt-2 text-3xl font-bold text-text-primary sm:text-4xl">
-              Repair Services
+              {t(UI_TEXT.servicesSection.title, lang)}
             </h2>
             <p className="mt-3 text-base text-text-secondary">
-              Complete smartphone, motherboard, and laptop hardware repair
-              solutions under one roof in Shyambazar.
+              {t(UI_TEXT.servicesSection.subtitle, lang)}
             </p>
           </div>
         </Reveal>
@@ -46,10 +50,14 @@ export function ServicesSection() {
                   </Link>
                   <div className="p-6 pb-0">
                     <h3 className="font-heading text-lg font-bold text-text-primary">
-                      {service.title}
+                      {isBn && SERVICES_BN[service.slug]
+                        ? SERVICES_BN[service.slug].title
+                        : service.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                      {service.summary}
+                      {isBn && SERVICES_BN[service.slug]
+                        ? SERVICES_BN[service.slug].summary
+                        : service.summary}
                     </p>
                   </div>
                 </div>
@@ -59,7 +67,7 @@ export function ServicesSection() {
                     href={`/services/${service.slug}`}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-primary transition-colors hover:text-neon-highlight"
                   >
-                    Learn More
+                    {t(UI_TEXT.learnMore, lang)}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </div>

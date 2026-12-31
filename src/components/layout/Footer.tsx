@@ -1,10 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { BUSINESS_INFO, NAV_LINKS } from "@/data/business";
 import { SERVICES } from "@/data/services";
 import { formatPhoneHref, formatWhatsAppUrl } from "@/lib/utils";
+import { useLanguage } from "@/context/LanguageContext";
+import { NAV_LABELS, SERVICES_BN, UI_TEXT, t } from "@/data/translations";
 
 export function Footer() {
+  const { lang, isBn } = useLanguage();
   const whatsappUrl = formatWhatsAppUrl(
     "Hello Sumit Mobile Services, I would like to enquire about a device repair.",
   );
@@ -16,7 +21,7 @@ export function Footer() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl border border-[#FAF3E8]/15 bg-[#0F3D2E]/45 p-6">
             <div className="inline-flex items-center rounded-full bg-[#FAF3E8] px-3.5 py-1 text-[11px] font-bold tracking-widest text-[#0B2219] uppercase shadow-xs">
-              Services
+              {t(NAV_LABELS["/services"], lang)}
             </div>
             <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#F3EADB]">
               {SERVICES.slice(0, 6).map((service) => (
@@ -25,7 +30,9 @@ export function Footer() {
                     href={`/services/${service.slug}`}
                     className="transition-colors hover:text-[#4ADE80]"
                   >
-                    {service.shortTitle}
+                    {isBn && SERVICES_BN[service.slug]
+                      ? SERVICES_BN[service.slug].shortTitle
+                      : service.shortTitle}
                   </Link>
                 </li>
               ))}
@@ -34,7 +41,7 @@ export function Footer() {
 
           <div className="rounded-2xl border border-[#FAF3E8]/15 bg-[#0F3D2E]/45 p-6">
             <div className="inline-flex items-center rounded-full bg-[#FAF3E8] px-3.5 py-1 text-[11px] font-bold tracking-widest text-[#0B2219] uppercase shadow-xs">
-              Quick Links
+              {t(UI_TEXT.footer.quickLinks, lang)}
             </div>
             <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#F3EADB]">
               {NAV_LINKS.map((link) => (
@@ -43,7 +50,9 @@ export function Footer() {
                     href={link.href}
                     className="transition-colors hover:text-[#4ADE80]"
                   >
-                    {link.label}
+                    {NAV_LABELS[link.href]
+                      ? t(NAV_LABELS[link.href], lang)
+                      : link.label}
                   </Link>
                 </li>
               ))}
@@ -52,11 +61,11 @@ export function Footer() {
 
           <div className="rounded-2xl border border-[#FAF3E8]/15 bg-[#0F3D2E]/45 p-6">
             <div className="inline-flex items-center rounded-full bg-[#FAF3E8] px-3.5 py-1 text-[11px] font-bold tracking-widest text-[#0B2219] uppercase shadow-xs">
-              Business Hours
+              {isBn ? "দোকানের সময়" : "Business Hours"}
             </div>
             <div className="mt-4 space-y-2.5 text-sm font-medium text-[#F3EADB]">
-              <p>{BUSINESS_INFO.hours.weekdays}</p>
-              <p>{BUSINESS_INFO.hours.sunday}</p>
+              <p>{t(UI_TEXT.weekdaysHours, lang)}</p>
+              <p>{t(UI_TEXT.sundayHours, lang)}</p>
               <p className="pt-2 text-xs leading-relaxed text-[#F3EADB]/90">
                 {BUSINESS_INFO.address.full}
               </p>
@@ -65,7 +74,7 @@ export function Footer() {
 
           <div className="rounded-2xl border border-[#FAF3E8]/15 bg-[#0F3D2E]/45 p-6">
             <div className="inline-flex items-center rounded-full bg-[#FAF3E8] px-3.5 py-1 text-[11px] font-bold tracking-widest text-[#0B2219] uppercase shadow-xs">
-              Contact
+              {isBn ? "যোগাযোগ" : "Contact"}
             </div>
             <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#F3EADB]">
               <li>

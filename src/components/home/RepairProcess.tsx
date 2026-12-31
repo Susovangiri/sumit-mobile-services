@@ -1,4 +1,8 @@
+"use client";
+
 import { Reveal } from "@/components/animations/Reveal";
+import { useLanguage } from "@/context/LanguageContext";
+import { UI_TEXT, t } from "@/data/translations";
 
 const STEPS = [
   {
@@ -32,16 +36,17 @@ const STEPS = [
 ];
 
 export function RepairProcess() {
+  const { lang, isBn } = useLanguage();
   return (
     <section className="bg-bg-secondary py-16 sm:py-20">
       <div className="container-shell">
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-xs font-semibold tracking-widest text-neon-highlight uppercase">
-              Simple Workflow
+              {t(UI_TEXT.processSection.eyebrow, lang)}
             </span>
             <h2 className="mt-2 text-3xl font-bold text-text-primary sm:text-4xl">
-              How Our Repair Process Works
+              {t(UI_TEXT.processSection.title, lang)}
             </h2>
           </div>
         </Reveal>
@@ -67,10 +72,14 @@ export function RepairProcess() {
                     {item.step}
                   </span>
                   <h3 className="mt-2 font-heading text-lg font-bold text-text-primary">
-                    {item.title}
+                    {isBn && UI_TEXT.processSection.steps[idx]
+                      ? UI_TEXT.processSection.steps[idx].bnTitle
+                      : item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                    {item.description}
+                    {isBn && UI_TEXT.processSection.steps[idx]
+                      ? UI_TEXT.processSection.steps[idx].bnDesc
+                      : item.description}
                   </p>
                 </div>
               </div>

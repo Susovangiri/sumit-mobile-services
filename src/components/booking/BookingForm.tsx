@@ -5,6 +5,7 @@ import { MessageCircle } from "lucide-react";
 import { SERVICES } from "@/data/services";
 import { formatWhatsAppUrl } from "@/lib/utils";
 import type { BookingFormData } from "@/types";
+import { useLanguage } from "@/context/LanguageContext";
 
 const INITIAL_STATE: BookingFormData = {
   name: "",
@@ -17,6 +18,7 @@ const INITIAL_STATE: BookingFormData = {
 };
 
 export function BookingForm() {
+  const { isBn } = useLanguage();
   const [form, setForm] = useState<BookingFormData>(INITIAL_STATE);
   const [error, setError] = useState<string>("");
 
@@ -56,11 +58,14 @@ export function BookingForm() {
   return (
     <form onSubmit={handleSubmit} className="glass-card rounded-3xl p-6 sm:p-8">
       <h2 className="font-heading text-2xl font-bold text-text-primary">
-        Send Repair Enquiry via WhatsApp
+        {isBn
+          ? "হোয়াটসঅ্যাপে রিপেয়ার এনকোয়ারি পাঠান"
+          : "Send Repair Enquiry via WhatsApp"}
       </h2>
       <p className="mt-1.5 text-sm text-text-secondary">
-        Fill in your device details below to open a pre-filled WhatsApp
-        enquiry with our Shyambazar bench.
+        {isBn
+          ? "আমাদের শ্যামবাজার বেঞ্চে সরাসরি হোয়াটসঅ্যাপ এনকোয়ারি পাঠাতে নিচে আপনার ডিভাইসের বিবরণ লিখুন।"
+          : "Fill in your device details below to open a pre-filled WhatsApp enquiry with our Shyambazar bench."}
       </p>
 
       {error && (
@@ -75,13 +80,13 @@ export function BookingForm() {
             htmlFor="booking-name"
             className="block text-xs font-semibold tracking-wide text-text-secondary uppercase"
           >
-            Your Name *
+            {isBn ? "আপনার নাম *" : "Your Name *"}
           </label>
           <input
             id="booking-name"
             type="text"
             required
-            placeholder="e.g. Rahul Sen"
+            placeholder={isBn ? "যেমন: রাহুল সেন" : "e.g. Rahul Sen"}
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             className={inputClass}
@@ -93,13 +98,15 @@ export function BookingForm() {
             htmlFor="booking-phone"
             className="block text-xs font-semibold tracking-wide text-text-secondary uppercase"
           >
-            Phone Number *
+            {isBn ? "ফোন নম্বর *" : "Phone Number *"}
           </label>
           <input
             id="booking-phone"
             type="tel"
             required
-            placeholder="e.g. +91 98XXX XXXXX"
+            placeholder={
+              isBn ? "যেমন: +91 98XXX XXXXX" : "e.g. +91 98XXX XXXXX"
+            }
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
             className={inputClass}
@@ -111,7 +118,7 @@ export function BookingForm() {
             htmlFor="booking-device-type"
             className="block text-xs font-semibold tracking-wide text-text-secondary uppercase"
           >
-            Device Type
+            {isBn ? "ডিভাইসের ধরন" : "Device Type"}
           </label>
           <select
             id="booking-device-type"
@@ -148,7 +155,7 @@ export function BookingForm() {
             htmlFor="booking-service"
             className="block text-xs font-semibold tracking-wide text-text-secondary uppercase"
           >
-            Service Needed
+            {isBn ? "কোন সার্ভিস প্রয়োজন" : "Service Needed"}
           </label>
           <select
             id="booking-service"
@@ -169,7 +176,7 @@ export function BookingForm() {
             htmlFor="booking-time"
             className="block text-xs font-semibold tracking-wide text-text-secondary uppercase"
           >
-            Preferred Visit Time
+            {isBn ? "আসার পছন্দের সময়" : "Preferred Visit Time"}
           </label>
           <select
             id="booking-time"
@@ -216,7 +223,7 @@ export function BookingForm() {
         className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D6AD65] to-[#F5D58A] px-6 py-3.5 text-sm font-semibold text-[#06182A] shadow-md shadow-[#D6AD65]/25 transition-all hover:brightness-105 sm:w-auto"
       >
         <MessageCircle className="h-4 w-4" />
-        Send Enquiry on WhatsApp
+        {isBn ? "হোয়াটসঅ্যাপে এনকোয়ারি পাঠান" : "Send Enquiry on WhatsApp"}
       </button>
     </form>
   );

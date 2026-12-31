@@ -8,12 +8,15 @@ import { Menu, Phone, X } from "lucide-react";
 import { BUSINESS_INFO, NAV_LINKS } from "@/data/business";
 import { cn, formatPhoneHref } from "@/lib/utils";
 import RubberSegment from "@/components/ui/RubberSegment";
+import { useLanguage } from "@/context/LanguageContext";
+import { NAV_LABELS, UI_TEXT, t } from "@/data/translations";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
+  const { lang, setLang } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -65,7 +68,9 @@ export function Navbar() {
           <RubberSegment
             items={NAV_LINKS.map((link) => ({
               value: link.href,
-              label: link.label,
+              label: NAV_LABELS[link.href]
+                ? t(NAV_LABELS[link.href], lang)
+                : link.label,
             }))}
             value={activeNavValue}
             onChange={(val) => {
@@ -87,28 +92,61 @@ export function Navbar() {
           />
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div
+            className="inline-flex items-center gap-1 rounded-full border border-[rgba(45,73,59,0.22)] bg-[#2D493B]/10 p-1"
+            role="group"
+            aria-label="Language switcher"
+          >
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              aria-pressed={lang === "en"}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-all sm:px-3 sm:py-1.5",
+                lang === "en"
+                  ? "bg-[#2D493B] text-[#F3EADB] shadow-xs"
+                  : "text-[#0B2219] hover:bg-[#2D493B]/10"
+              )}
+            >
+              <span>English</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("bn")}
+              aria-pressed={lang === "bn"}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-all sm:px-3 sm:py-1.5",
+                lang === "bn"
+                  ? "bg-[#2D493B] text-[#F3EADB] shadow-xs"
+                  : "text-[#0B2219] hover:bg-[#2D493B]/10"
+              )}
+            >
+              <span>বাংলা</span>
+            </button>
+          </div>
+
           <Link
             href="/book-repair"
-            className="rounded-full bg-[#2D493B] px-5 py-2 text-sm font-semibold text-[#F3EADB] shadow-sm transition-opacity hover:opacity-90"
+            className="hidden rounded-full bg-[#2D493B] px-5 py-2 text-sm font-semibold text-[#F3EADB] shadow-sm transition-opacity hover:opacity-90 lg:inline-flex"
           >
-            Book Repair
+            {t(UI_TEXT.bookRepair, lang)}
           </Link>
-        </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-label="Toggle navigation menu"
-          className="inline-flex items-center justify-center rounded-full border border-[rgba(45,73,59,0.25)] p-2 text-[#0B2219] hover:bg-[#2D493B]/10 lg:hidden"
-        >
-          {mobileOpen ? (
-            <X className="h-5 w-5" />
-          ) : (
-            <Menu className="h-5 w-5" />
-          )}
-        </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label="Toggle navigation menu"
+            className="inline-flex items-center justify-center rounded-full border border-[rgba(45,73,59,0.25)] p-2 text-[#0B2219] hover:bg-[#2D493B]/10 lg:hidden"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (

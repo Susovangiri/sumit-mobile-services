@@ -1,9 +1,14 @@
+"use client";
+
 import { Phone } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import { formatPhoneHref } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { useLanguage } from "@/context/LanguageContext";
+import { UI_TEXT, t } from "@/data/translations";
 
 export function HeroSection() {
+  const { lang } = useLanguage();
   return (
     <section
       id="hero"
@@ -26,14 +31,14 @@ export function HeroSection() {
       <div className="container-shell relative z-10 flex min-h-[calc(100svh-4rem)] items-center py-14 sm:py-16 md:absolute md:inset-0 md:min-h-0 lg:py-20">
         <div className="mt-8 max-w-2xl rounded-2xl bg-[#F3EADB]/80 p-5 backdrop-blur-md sm:mt-12 md:rounded-none md:bg-transparent md:p-0 md:backdrop-blur-none">
           <h1 className="text-4xl font-bold tracking-tight text-text-primary sm:text-5xl lg:text-6xl">
-            Your Device,
+            {t(UI_TEXT.heroTitle1, lang)}
             <br />
-            <span className="text-[#2D493B]">Our Expertise.</span>
+            <span className="text-[#2D493B]">{t(UI_TEXT.heroTitle2, lang)}</span>
           </h1>
 
           <div className="mt-8 hidden flex-wrap items-center gap-3.5 md:flex">
             <ButtonLink href="/book-repair" variant="primary" size="lg">
-              Book a Repair
+              {t(UI_TEXT.bookARepair, lang)}
             </ButtonLink>
             <a
               href={formatPhoneHref(BUSINESS_INFO.phones.primary)}
@@ -45,7 +50,7 @@ export function HeroSection() {
           </div>
 
           <div className="mt-6 inline-flex flex-wrap items-center gap-3 rounded-2xl border border-[rgba(45,73,59,0.2)] bg-bg-card/80 px-4 py-2.5 text-sm text-text-secondary backdrop-blur-md">
-            <span>{BUSINESS_INFO.hours.weekdays}</span>
+            <span>{t(UI_TEXT.weekdaysHours, lang)}</span>
           </div>
         </div>
       </div>
@@ -66,7 +71,7 @@ export function HeroSection() {
             size="md"
             className="w-full py-3 text-xs"
           >
-            Book a Repair
+            {t(UI_TEXT.bookARepair, lang)}
           </ButtonLink>
         </div>
       </div>

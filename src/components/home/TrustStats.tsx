@@ -1,5 +1,9 @@
+"use client";
+
 import { MapPin, MessageSquare, Smartphone, Star } from "lucide-react";
 import StarBorder from "@/components/ui/StarBorder";
+import { useLanguage } from "@/context/LanguageContext";
+import { UI_TEXT } from "@/data/translations";
 
 const STATS = [
   {
@@ -25,12 +29,14 @@ const STATS = [
 ];
 
 export function TrustStats() {
+  const { isBn } = useLanguage();
   return (
     <section className="relative z-20 bg-bg-primary py-8 md:-mt-[104px] md:bg-transparent md:pt-0 md:pb-8">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {STATS.map((item) => {
+          {STATS.map((item, idx) => {
             const Icon = item.icon;
+            const tr = UI_TEXT.trustStats[idx];
             return (
               <StarBorder
                 key={item.value}
@@ -51,9 +57,11 @@ export function TrustStats() {
                 </div>
                 <div className="text-left">
                   <p className="font-heading text-sm font-bold text-[#F3EADB] sm:text-base">
-                    {item.value}
+                    {isBn && tr ? tr.bnValue : item.value}
                   </p>
-                  <p className="text-xs text-[#F3EADB]/80">{item.label}</p>
+                  <p className="text-xs text-[#F3EADB]/80">
+                    {isBn && tr ? tr.bnLabel : item.label}
+                  </p>
                 </div>
               </StarBorder>
             );

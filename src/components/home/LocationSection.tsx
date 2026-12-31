@@ -1,10 +1,14 @@
+"use client";
+
 import { Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import { formatPhoneHref } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Reveal } from "@/components/animations/Reveal";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function LocationSection() {
+  const { isBn } = useLanguage();
   return (
     <section className="bg-bg-secondary py-16 sm:py-20">
       <div className="container-shell">
@@ -13,17 +17,19 @@ export function LocationSection() {
             <div className="glass-card flex h-full flex-col justify-between rounded-3xl p-8">
               <div>
                 <span className="text-xs font-semibold tracking-widest text-neon-highlight uppercase">
-                  Visit Our Shop
+                  {isBn ? "দোকানে আসুন" : "Visit Our Shop"}
                 </span>
                 <h2 className="mt-2 text-3xl font-bold text-text-primary sm:text-4xl">
-                  Find Us in Shyambazar
+                  {isBn ? "শ্যামবাজারে আমাদের ঠিকানা" : "Find Us in Shyambazar"}
                 </h2>
 
                 <div className="mt-6 space-y-5 text-sm text-text-secondary">
                   <div className="flex items-start gap-3">
                     <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
                     <div>
-                      <p className="font-semibold text-text-primary">Address</p>
+                      <p className="font-semibold text-text-primary">
+                        {isBn ? "ঠিকানা" : "Address"}
+                      </p>
                       <p className="mt-0.5">{BUSINESS_INFO.address.full}</p>
                     </div>
                   </div>
@@ -31,7 +37,9 @@ export function LocationSection() {
                   <div className="flex items-start gap-3">
                     <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
                     <div>
-                      <p className="font-semibold text-text-primary">Email</p>
+                      <p className="font-semibold text-text-primary">
+                        {isBn ? "ইমেইল" : "Email"}
+                      </p>
                       <a
                         href={`mailto:${BUSINESS_INFO.email}`}
                         className="mt-0.5 inline-block font-medium text-text-primary hover:text-neon-highlight"

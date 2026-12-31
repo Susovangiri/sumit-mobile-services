@@ -1,4 +1,8 @@
+"use client";
+
 import Image from "next/image";
+import { useLanguage } from "@/context/LanguageContext";
+import { UI_TEXT, t } from "@/data/translations";
 
 const BRAND_LOGOS = [
   { name: "Apple", src: "/images/logo/Apple_logo.png" },
@@ -9,13 +13,19 @@ const BRAND_LOGOS = [
 ];
 
 export function SupportedBrands() {
-  const track = [...BRAND_LOGOS, ...BRAND_LOGOS, ...BRAND_LOGOS, ...BRAND_LOGOS];
+  const { lang } = useLanguage();
+  const track = [
+    ...BRAND_LOGOS,
+    ...BRAND_LOGOS,
+    ...BRAND_LOGOS,
+    ...BRAND_LOGOS,
+  ];
 
   return (
     <section className="overflow-hidden bg-bg-secondary py-10">
       <div className="container-shell mb-6">
         <p className="text-center text-xs font-semibold tracking-widest text-text-secondary uppercase">
-          Devices We Commonly Service
+          {t(UI_TEXT.brandsSection.eyebrow, lang)}
         </p>
       </div>
 
