@@ -7,7 +7,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-[calc(100svh-4rem)] scroll-mt-16 overflow-hidden bg-bg-primary text-text-primary sm:min-h-[660px] lg:min-h-[720px]"
+      className="relative min-h-[calc(100svh-4rem)] scroll-mt-16 overflow-hidden bg-bg-primary text-text-primary md:min-h-0"
     >
       <video
         autoPlay
@@ -15,7 +15,7 @@ export function HeroSection() {
         muted
         playsInline
         preload="auto"
-        className="absolute inset-0 h-full w-full object-cover object-center"
+        className="absolute inset-0 h-full w-full object-cover object-center md:static md:block md:h-auto md:w-full"
       >
         <source
           src="/images/hero/Smartphone_commercial_animation_…_c4b4a48f-removed.mp4"
@@ -23,7 +23,7 @@ export function HeroSection() {
         />
       </video>
 
-      <div className="container-shell relative z-10 flex min-h-[calc(100svh-4rem)] items-center py-14 sm:min-h-[660px] sm:py-16 lg:min-h-[720px] lg:py-20">
+      <div className="container-shell relative z-10 flex min-h-[calc(100svh-4rem)] items-center py-14 sm:py-16 md:absolute md:inset-0 md:min-h-0 lg:py-20">
         <div className="mt-8 max-w-2xl rounded-2xl bg-[#F3EADB]/80 p-5 backdrop-blur-md sm:mt-12 md:rounded-none md:bg-transparent md:p-0 md:backdrop-blur-none">
           <h1 className="text-4xl font-bold tracking-tight text-text-primary sm:text-5xl lg:text-6xl">
             Your Device,
