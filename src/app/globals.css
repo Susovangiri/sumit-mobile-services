@@ -25,7 +25,7 @@
   --foreground: var(--text-primary);
 
   /* Spacing & Layout */
-  --container-max: 80rem;
+  --container-max: 1440px;
   --section-py: 4.5rem;
 
   /* Border Radius */

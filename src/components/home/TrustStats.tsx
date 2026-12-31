@@ -26,8 +26,8 @@ const STATS = [
 
 export function TrustStats() {
   return (
-    <section className="relative z-20 bg-bg-primary py-8 md:-mt-36 md:bg-transparent md:pt-0 md:pb-8">
-      <div className="container-shell">
+    <section className="relative z-20 bg-bg-primary py-8 md:-mt-[136px] md:bg-transparent md:pt-0 md:pb-8">
+      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {STATS.map((item) => {
             const Icon = item.icon;
