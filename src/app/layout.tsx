@@ -5,10 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { BUSINESS_INFO } from "@/data/business";
 
 export const metadata: Metadata = {
-  title: {
-    default: `${BUSINESS_INFO.name} | Mobile & Laptop Repair in Shyambazar, Kolkata`,
-    template: `%s | ${BUSINESS_INFO.name}`,
-  },
+  title: "Sumit Mobile Service & Sales",
   description:
     "Sumit Mobile Services (Sumit Mobile Sales & Service) in Shyambazar, Kolkata. Mobile screen & glass replacement, green/white line display repair, battery, charging port, water damage, motherboard & laptop hardware repair.",
   keywords: [
