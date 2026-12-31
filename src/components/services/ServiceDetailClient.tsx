@@ -8,11 +8,15 @@ import { BUSINESS_INFO } from "@/data/business";
 import { formatPhoneHref, formatWhatsAppUrl } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { useLanguage } from "@/context/LanguageContext";
-import { SERVICES_BN, UI_TEXT, t } from "@/data/translations";
+import { SERVICES_BN, SERVICE_DETAILS_BN, UI_TEXT, t } from "@/data/translations";
 
 export function ServiceDetailClient({ service }: { service: ServiceItem }) {
   const { lang, isBn } = useLanguage();
   const bn = SERVICES_BN[service.slug];
+  const bnDetails = SERVICE_DETAILS_BN[service.slug];
+  const symptoms = isBn && bnDetails ? bnDetails.symptoms : service.symptoms;
+  const processSteps =
+    isBn && bnDetails ? bnDetails.processSteps : service.processSteps;
   const whatsappUrl = formatWhatsAppUrl(
     `Hello Sumit Mobile Services, I need help with ${service.title}.`
   );
@@ -56,7 +60,7 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
                   {isBn ? "সাধারণ লক্ষণসমূহ" : "Common Symptoms"}
                 </h2>
                 <ul className="mt-4 space-y-2.5 text-sm text-text-secondary">
-                  {service.symptoms.map((symptom) => (
+                  {symptoms.map((symptom) => (
                     <li key={symptom} className="flex items-start gap-2.5">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-primary" />
                       <span>{symptom}</span>
@@ -70,7 +74,7 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
                   {isBn ? "আমাদের রিপেয়ার প্রক্রিয়া" : "Our Repair Process"}
                 </h2>
                 <ol className="mt-4 space-y-2.5 text-sm text-text-secondary">
-                  {service.processSteps.map((step, i) => (
+                  {processSteps.map((step, i) => (
                     <li key={step} className="flex items-start gap-2.5">
                       <span className="font-heading font-bold text-neon-highlight">
                         0{i + 1}.

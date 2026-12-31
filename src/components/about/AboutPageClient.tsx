@@ -8,7 +8,7 @@ import { SmoothAnchorLink } from "@/components/ui/SmoothAnchorLink";
 import InfiniteSpiral from "@/components/ui/InfiniteSpiral";
 import { useLanguage } from "@/context/LanguageContext";
 
-const GALLERY_IMAGES = [
+const BASE_GALLERY_IMAGES = [
   {
     src: "/images/gallery/1.jpg",
     alt: "Sumit Mobile Services repair bench 1",
@@ -26,30 +26,16 @@ const GALLERY_IMAGES = [
     alt: "Sumit Mobile Services repair bench 4",
   },
   {
-    src: "/images/gallery/5.jpg",
+    src: "/images/gallery/5.webp",
     alt: "Sumit Mobile Services repair bench 5",
-  },
-  {
-    src: "/images/gallery/6.jpg",
-    alt: "Sumit Mobile Services repair bench 6",
-  },
-  {
-    src: "/images/gallery/7.jpg",
-    alt: "Sumit Mobile Services repair bench 7",
-  },
-  {
-    src: "/images/gallery/8.jpg",
-    alt: "Sumit Mobile Services repair bench 8",
-  },
-  {
-    src: "/images/gallery/9.jpg",
-    alt: "Sumit Mobile Services repair bench 9",
   },
   {
     src: "/images/gallery/914466959_1157051533498124_5631553533731761222_n.jpg",
     alt: "Sumit Mobile Services Shyambazar workshop",
   },
 ];
+
+const GALLERY_IMAGES = [...BASE_GALLERY_IMAGES, ...BASE_GALLERY_IMAGES];
 
 const PILLARS = [
   {
