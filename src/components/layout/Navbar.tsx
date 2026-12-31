@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -11,12 +11,22 @@ import RubberSegment from "@/components/ui/RubberSegment";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isTransparent = pathname === "/" && !scrolled && !mobileOpen;
+
   const activeNavValue =
     NAV_LINKS.find((link) =>
-      link.href === "/" ? pathname === "/" : pathname.startsWith(link.href)
+      link.href === "/" ? pathname === "/" : pathname.startsWith(link.href),
     )?.href ?? "/";
 
   const handleHomeClick = () => {
@@ -27,7 +37,14 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[rgba(45,73,59,0.18)] bg-[#F3EADB]/95 backdrop-blur-md">
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200",
+        isTransparent
+          ? "border-transparent bg-transparent hover:border-[rgba(45,73,59,0.18)] hover:bg-[#F3EADB]/95 hover:backdrop-blur-md"
+          : "border-[rgba(45,73,59,0.18)] bg-[#F3EADB]/95 backdrop-blur-md"
+      )}
+    >
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
