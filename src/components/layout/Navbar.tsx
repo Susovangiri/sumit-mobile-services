@@ -42,7 +42,7 @@ export function Navbar() {
         "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200",
         isTransparent
           ? "border-transparent bg-transparent hover:border-[rgba(45,73,59,0.18)] hover:bg-[#F3EADB]/95 hover:backdrop-blur-md"
-          : "border-[rgba(45,73,59,0.18)] bg-[#F3EADB]/95 backdrop-blur-md"
+          : "border-[rgba(45,73,59,0.18)] bg-[#F3EADB]/95 backdrop-blur-md",
       )}
     >
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
