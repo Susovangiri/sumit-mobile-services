@@ -24,16 +24,6 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
   return (
     <section className="scroll-mt-24 bg-bg-primary pt-12 pb-16 sm:pt-14 sm:pb-20">
       <div className="container-shell">
-        <div className="mb-6">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-primary transition-colors hover:text-neon-highlight"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            {t(UI_TEXT.backToServices, lang)}
-          </Link>
-        </div>
-
         <div className="grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <div className="relative h-72 w-full overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.2)] bg-bg-secondary sm:h-96">
