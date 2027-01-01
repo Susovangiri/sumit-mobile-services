@@ -164,19 +164,19 @@ export function AboutPageClient() {
             </h2>
           </div>
 
-          <div className="relative mt-8 h-[520px] w-full overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.16)] bg-bg-card/50">
+          <div className="relative mt-8 h-[580px] w-full overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.16)] bg-bg-card/50">
             <InfiniteSpiral
               items={GALLERY_IMAGES}
               animationMode="all"
               speed={0.55}
-              radius={190}
-              cardWidth={150}
-              cardHeight={150}
-              verticalSpacing={75}
-              perspective={1000}
+              radius={220}
+              cardWidth={185}
+              cardHeight={185}
+              verticalSpacing={90}
+              perspective={2000}
               cardRadius={12}
-              centerScale={1.25}
-              edgeBlur={5}
+              centerScale={1}
+              edgeBlur={0}
               cardsPerTurn={7}
               pauseOnHover
             />

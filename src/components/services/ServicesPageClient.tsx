@@ -159,42 +159,125 @@ export function ServicesPageClient() {
           </article>
         </div>
 
-        {/* Remaining 4 Services Grid */}
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {remaining.map((service) => (
-            <article
-              key={service.slug}
-              className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.18)] bg-[#FFFFFF] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#2D493B] hover:shadow-xl"
-            >
-              <div>
-                <h2 className="font-heading text-lg font-bold text-[#0B2219]">
-                  {getTitle(service.slug, service.title)}
-                </h2>
-                <p className="mt-2 text-xs leading-relaxed text-[#4B6358]">
-                  {getSummary(service.slug, service.summary)}
-                </p>
+        {/* Second Bento Grid for Remaining 4 Services */}
+        <div className="mt-6 grid gap-5 lg:grid-cols-3">
+          {/* Top-Left Wide Card */}
+          <article className="group grid items-center gap-6 overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.18)] bg-gradient-to-br from-[#EAEED8] to-[#DCE4C6] p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#2D493B] hover:shadow-xl sm:grid-cols-2 lg:col-span-2">
+            <div>
+              <h2 className="font-heading text-2xl font-bold text-[#0B2219] sm:text-3xl">
+                {getTitle(remaining[0].slug, remaining[0].title)}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#4B6358]">
+                {getSummary(remaining[0].slug, remaining[0].summary)}
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
-                  href={`/services/${service.slug}`}
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B2219] transition-colors hover:text-[#2D493B]"
+                  href="/book-repair"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#2D493B] px-5 py-2.5 text-xs font-semibold text-[#F3EADB] shadow-sm transition-opacity hover:opacity-90"
                 >
-                  {learnMoreText}
+                  {bookNowText}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
+                <Link
+                  href={`/services/${remaining[0].slug}`}
+                  className="inline-flex items-center rounded-full border border-[rgba(45,73,59,0.2)] bg-[#FFFFFF] px-5 py-2.5 text-xs font-semibold text-[#0B2219] shadow-xs transition-colors hover:bg-[#F3EADB]"
+                >
+                  {learnMoreText}
+                </Link>
               </div>
+            </div>
+            <Link
+              href={`/services/${remaining[0].slug}`}
+              className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[rgba(45,73,59,0.14)] bg-[#FFFFFF]"
+            >
+              <Image
+                src={remaining[0].image}
+                alt={remaining[0].title}
+                fill
+                unoptimized
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              />
+            </Link>
+          </article>
+
+          {/* Right Tall Card */}
+          <article className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.18)] bg-[#FFFFFF] p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#2D493B] hover:shadow-xl lg:row-span-2">
+            <div>
+              <h2 className="font-heading text-2xl font-bold text-[#0B2219] sm:text-3xl">
+                {getTitle(remaining[3].slug, remaining[3].title)}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#4B6358]">
+                {getSummary(remaining[3].slug, remaining[3].summary)}
+              </p>
               <Link
-                href={`/services/${service.slug}`}
-                className="relative mt-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[rgba(45,73,59,0.14)] bg-[#F3EADB]"
+                href={`/services/${remaining[3].slug}`}
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B2219] transition-colors hover:text-[#2D493B]"
               >
-                <Image
-                  src={service.image}
-                  alt={service.title}
-                  fill
-                  unoptimized
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                />
+                {learnMoreText}
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
-            </article>
-          ))}
+            </div>
+            <Link
+              href={`/services/${remaining[3].slug}`}
+              className="relative mt-6 aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[rgba(45,73,59,0.14)] bg-[#F3EADB]"
+            >
+              <Image
+                src={remaining[3].image}
+                alt={remaining[3].title}
+                fill
+                unoptimized
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              />
+            </Link>
+          </article>
+
+          {/* Bottom-Left White Card */}
+          <article className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.18)] bg-[#FFFFFF] p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#2D493B] hover:shadow-xl">
+            <div>
+              <h2 className="font-heading text-xl font-bold text-[#0B2219] sm:text-2xl">
+                {getTitle(remaining[1].slug, remaining[1].title)}
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#4B6358]">
+                {getSummary(remaining[1].slug, remaining[1].summary)}
+              </p>
+            </div>
+            <Link
+              href={`/services/${remaining[1].slug}`}
+              className="relative mt-6 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[rgba(45,73,59,0.14)] bg-[#F3EADB]"
+            >
+              <Image
+                src={remaining[1].image}
+                alt={remaining[1].title}
+                fill
+                unoptimized
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              />
+            </Link>
+          </article>
+
+          {/* Bottom-Middle Green Card */}
+          <article className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.25)] bg-gradient-to-br from-[#2D493B] to-[#3B624E] p-7 text-[#F3EADB] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <div>
+              <h2 className="font-heading text-xl font-bold text-[#F3EADB] sm:text-2xl">
+                {getTitle(remaining[2].slug, remaining[2].title)}
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#F3EADB]/85">
+                {getSummary(remaining[2].slug, remaining[2].summary)}
+              </p>
+            </div>
+            <Link
+              href={`/services/${remaining[2].slug}`}
+              className="relative mt-6 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#F3EADB]/20 bg-[#0B2219]"
+            >
+              <Image
+                src={remaining[2].image}
+                alt={remaining[2].title}
+                fill
+                unoptimized
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              />
+            </Link>
+          </article>
         </div>
       </div>
     </section>

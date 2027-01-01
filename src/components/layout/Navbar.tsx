@@ -173,7 +173,9 @@ export function Navbar() {
                       : "text-[#0B2219]/80 hover:bg-[#2D493B]/10 hover:text-[#0B2219]",
                   )}
                 >
-                  {link.label}
+                  {NAV_LABELS[link.href]
+                    ? t(NAV_LABELS[link.href], lang)
+                    : link.label}
                 </Link>
               );
             })}
@@ -191,7 +193,7 @@ export function Navbar() {
               onClick={() => setMobileOpen(false)}
               className="flex items-center justify-center rounded-full bg-[#2D493B] py-2.5 text-sm font-semibold text-[#F3EADB]"
             >
-              Book Repair
+              {t(UI_TEXT.bookRepair, lang)}
             </Link>
           </div>
         </div>
