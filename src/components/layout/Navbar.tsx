@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -77,7 +77,9 @@ export function Navbar() {
               if (val === "/" && pathname === "/") {
                 window.scrollTo({ top: 0, behavior: "auto" });
               } else {
-                router.push(val);
+                startTransition(() => {
+                  router.push(val);
+                });
               }
             }}
             trackColor="#2D493B"
