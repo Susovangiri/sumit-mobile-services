@@ -166,3 +166,31 @@ h6 {
     animation: none;
   }
 }
+
+/*
+  From Uiverse.io by Smit-Prajapati - https://uiverse.io/Smit-Prajapati/swift-liger-76
+  MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati)
+*/
+.uiverse-booking-card {
+  background: linear-gradient(0deg, #ffffff 0%, #f3eadb 100%);
+  border-radius: 40px;
+  border: 5px solid #ffffff;
+  box-shadow: rgba(45, 73, 59, 0.25) 0px 30px 30px -20px;
+}
+
+.uiverse-booking-input {
+  width: 100%;
+  background: #ffffff;
+  border: none;
+  padding: 15px 20px;
+  border-radius: 20px;
+  margin-top: 6px;
+  box-shadow: rgba(45, 73, 59, 0.14) 0px 10px 10px -5px;
+  border-inline: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.uiverse-booking-input:focus {
+  outline: none;
+  border-inline: 2px solid #2d493b;
+}

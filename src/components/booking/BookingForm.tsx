@@ -53,10 +53,13 @@ export function BookingForm() {
   };
 
   const inputClass =
-    "mt-1.5 w-full rounded-xl border border-[rgba(214,173,101,0.28)] bg-bg-primary/80 px-4 py-2.5 text-sm text-text-primary placeholder:text-text-secondary/50 focus:border-neon-highlight focus:outline-none";
+    "uiverse-booking-input text-sm text-text-primary placeholder:text-text-secondary/50";
 
   return (
-    <form onSubmit={handleSubmit} className="glass-card rounded-3xl p-6 sm:p-8">
+    <form
+      onSubmit={handleSubmit}
+      className="uiverse-booking-card p-6 sm:p-10"
+    >
       <h2 className="font-heading text-2xl font-bold text-text-primary">
         {isBn
           ? "হোয়াটসঅ্যাপে রিপেয়ার এনকোয়ারি পাঠান"

@@ -113,7 +113,7 @@ export function BookRepairPageClient() {
         </div>
       </section>
 
-      <section id="booking-form" className="scroll-mt-20 py-14 sm:py-20">
+      <section id="booking-form" className="scroll-mt-16 pt-6 pb-16 sm:pt-8 sm:pb-20">
         <div className="container-shell">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold text-text-primary sm:text-4xl">
@@ -127,7 +127,7 @@ export function BookRepairPageClient() {
                 : "Fill in the details below to send your repair enquiry directly via WhatsApp."}
             </p>
           </div>
-          <div className="mx-auto mt-10 max-w-2xl">
+          <div className="mt-10 w-full">
             <BookingForm />
           </div>
         </div>
