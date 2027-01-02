@@ -16,7 +16,7 @@ export function BookRepairPageClient() {
       <section className="relative flex flex-col overflow-hidden bg-bg-primary pt-8 pb-12 md:-mt-16 md:min-h-[100svh] md:flex-row md:items-center md:pt-24 md:pb-16">
         {/* Desktop Full-Bleed Background */}
         <Image
-          src="/images/hero/repair hero.png"
+          src="/images/hero/repair-hero.png"
           alt="Book a Repair at Sumit Mobile Services"
           fill
           priority
@@ -53,7 +53,7 @@ export function BookRepairPageClient() {
             {/* Mobile-only Full Image */}
             <div className="relative my-6 overflow-hidden rounded-2xl border border-[rgba(45,73,59,0.16)] md:hidden">
               <Image
-                src="/images/hero/repair hero.png"
+                src="/images/hero/repair-hero.png"
                 alt="Book a Repair at Sumit Mobile Services"
                 width={800}
                 height={600}

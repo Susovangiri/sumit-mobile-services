@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link
           rel="preload"
           as="image"
-          href="/images/hero/repair%20hero.png"
+          href="/images/hero/repair-hero.png"
         />
       </head>
       <body className="min-h-full flex flex-col bg-bg-primary text-text-primary">
