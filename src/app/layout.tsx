@@ -32,6 +32,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
         />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hero/repair%20hero.png"
+        />
       </head>
       <body className="min-h-full flex flex-col bg-bg-primary text-text-primary">
         <LanguageProvider>
