@@ -13,19 +13,20 @@ export function BookRepairPageClient() {
 
   return (
     <div className="bg-bg-primary">
-      <section className="relative flex flex-col overflow-hidden bg-bg-primary pt-8 pb-12 md:-mt-20 md:min-h-[720px] md:flex-row md:items-center md:pt-32 md:pb-24 lg:min-h-[820px]">
+      <section className="relative flex flex-col overflow-hidden bg-bg-primary pt-8 pb-12 md:-mt-16 md:min-h-[100svh] md:flex-row md:items-center md:pt-24 md:pb-16">
         {/* Desktop Full-Bleed Background */}
         <Image
-          src="/images/hero/Repair Hero.png"
+          src="/images/hero/repair hero.png"
           alt="Book a Repair at Sumit Mobile Services"
           fill
           priority
+          loading="eager"
           unoptimized
           className="hidden object-cover object-center brightness-110 md:block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#F3EADB]/85 via-[#F3EADB]/25 via-45% to-transparent md:block"
+          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#F3EADB]/60 via-[#F3EADB]/15 via-45% to-transparent md:block"
         />
 
         <div className="container-shell relative z-10">
@@ -52,11 +53,12 @@ export function BookRepairPageClient() {
             {/* Mobile-only Full Image */}
             <div className="relative my-6 overflow-hidden rounded-2xl border border-[rgba(45,73,59,0.16)] md:hidden">
               <Image
-                src="/images/hero/Repair Hero.png"
+                src="/images/hero/repair hero.png"
                 alt="Book a Repair at Sumit Mobile Services"
                 width={800}
                 height={600}
                 priority
+                loading="eager"
                 unoptimized
                 className="h-auto w-full object-contain brightness-110"
               />

@@ -194,3 +194,96 @@ h6 {
   outline: none;
   border-inline: 2px solid #2d493b;
 }
+
+/* 1px Top-Rim Bevel, Glass Shimmer Sweep & 3D Tactile Press Compression */
+.btn-3d-bevel {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(180deg, #15523e 0%, #0f3d2e 100%);
+  color: #faf3e8;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 4px 0 #08241b,
+    0 10px 20px rgba(11, 34, 25, 0.24);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease;
+}
+
+.btn-3d-bevel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.btn-3d-bevel:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 6px 0 #08241b,
+    0 14px 26px rgba(11, 34, 25, 0.3);
+}
+
+.btn-3d-bevel:hover::before {
+  left: 140%;
+}
+
+.btn-3d-bevel:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 1px 0 #08241b,
+    0 3px 8px rgba(11, 34, 25, 0.2);
+}
+
+/* Conic Border Beam for Hero CTA & Navbar Reserve Button */
+@keyframes conic-beam-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.conic-beam-wrap {
+  position: relative;
+  display: inline-flex;
+  padding: 1.5px;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.conic-beam-wrap::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 260deg,
+    rgba(255, 255, 255, 0.9) 310deg,
+    rgba(74, 222, 128, 0.95) 345deg,
+    transparent 360deg
+  );
+  animation: conic-beam-spin 3.2s linear infinite;
+  pointer-events: none;
+}
+
+.conic-beam-wrap > * {
+  position: relative;
+  z-index: 1;
+}

@@ -99,9 +99,129 @@ export function ReviewsPageClient() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {SAMPLE_REVIEWS.map((review, idx) => {
-            const isFeatured = idx === 1;
+        {/* Bento Grid Layout */}
+        <div className="mt-12 grid gap-5 lg:grid-cols-12">
+          {/* Left Tall Dark Green Featured Card */}
+          {(() => {
+            const r = SAMPLE_REVIEWS[0];
+            const initials = r.name
+              .split(" ")
+              .map((n) => n[0])
+              .join("")
+              .slice(0, 2);
+            return (
+              <article className="flex flex-col justify-between rounded-3xl bg-[#064E34] p-7 text-white shadow-xl lg:col-span-4 lg:row-span-2 sm:p-8">
+                <div>
+                  <span className="font-serif text-4xl leading-none text-white/40">
+                    &ldquo;
+                  </span>
+                  <p className="mt-3 text-base leading-relaxed text-white/95">
+                    {isBn ? r.bnComment : r.comment}
+                  </p>
+                </div>
+
+                <div className="mt-8">
+                  <div className="flex items-center gap-1">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className={
+                          i < r.rating
+                            ? "h-4 w-4 fill-amber-400 text-amber-400"
+                            : "h-4 w-4 text-white/30"
+                        }
+                      />
+                    ))}
+                  </div>
+                  <div className="mt-4 flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 text-xs font-bold text-white">
+                      {initials}
+                    </div>
+                    <div>
+                      <p className="font-heading text-sm font-bold text-white">
+                        {isBn ? r.bnName : r.name}
+                      </p>
+                      <p className="text-xs text-white/75">
+                        {isBn ? r.bnService : r.service}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })()}
+
+          {/* Top-Right 2 White Cards */}
+          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
+            {SAMPLE_REVIEWS.slice(1, 3).map((review) => {
+              const initials = review.name
+                .split(" ")
+                .map((n) => n[0])
+                .join("")
+                .slice(0, 2);
+              return (
+                <article
+                  key={review.name}
+                  className="flex flex-col justify-between rounded-3xl border border-emerald-950/10 bg-white p-6 shadow-md sm:p-7"
+                >
+                  <div>
+                    <span className="font-serif text-3xl leading-none text-[#064E34]/30">
+                      &ldquo;
+                    </span>
+                    <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                      {isBn ? review.bnComment : review.comment}
+                    </p>
+                  </div>
+                  <div className="mt-6 flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0F7A52]/10 text-xs font-bold text-[#0F7A52]">
+                      {initials}
+                    </div>
+                    <div>
+                      <p className="font-heading text-sm font-bold text-text-primary">
+                        {isBn ? review.bnName : review.name}
+                      </p>
+                      <p className="text-xs text-[#0F7A52]">
+                        {isBn ? review.bnService : review.service}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Bottom-Right Stats Bar */}
+          <div className="grid grid-cols-3 gap-4 rounded-3xl border border-emerald-950/10 bg-white p-6 shadow-md sm:p-7 lg:col-span-8">
+            <div>
+              <p className="font-heading text-2xl font-bold text-[#0B2219] sm:text-3xl">
+                {isBn ? "১,০০০+" : "1,000+"}
+              </p>
+              <p className="mt-1 text-xs text-text-secondary">
+                {isBn ? "সন্তুষ্ট গ্রাহক" : "Happy Customers"}
+              </p>
+            </div>
+            <div>
+              <p className="font-heading text-2xl font-bold text-[#0B2219] sm:text-3xl">
+                {isBn ? "৪.৬★" : "4.6★"}
+              </p>
+              <p className="mt-1 text-xs text-text-secondary">
+                {isBn ? "গুগল রেটিং" : "Google Rating"}
+              </p>
+            </div>
+            <div>
+              <p className="font-heading text-2xl font-bold text-[#0B2219] sm:text-3xl">
+                {isBn ? "১০০%" : "100%"}
+              </p>
+              <p className="mt-1 text-xs text-text-secondary">
+                {isBn ? "বেঞ্চ টেস্টেড" : "Bench Tested"}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Remaining 3 Review Cards */}
+        <div className="mt-5 grid gap-5 md:grid-cols-3">
+          {SAMPLE_REVIEWS.slice(3).map((review) => {
             const initials = review.name
               .split(" ")
               .map((n) => n[0])
@@ -111,77 +231,36 @@ export function ReviewsPageClient() {
             return (
               <article
                 key={review.name}
-                className={
-                  isFeatured
-                    ? "relative flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#0F7A52] to-[#064E34] p-7 text-white shadow-xl shadow-[#0F7A52]/20 transition-transform duration-200 hover:-translate-y-1 sm:p-8"
-                    : "relative flex flex-col justify-between rounded-3xl border border-[rgba(45,73,59,0.08)] bg-white p-7 text-text-primary shadow-[0_10px_35px_rgba(15,35,25,0.06)] transition-transform duration-200 hover:-translate-y-1 sm:p-8"
-                }
+                className="flex flex-col justify-between rounded-3xl border border-emerald-950/10 bg-white p-6 shadow-md sm:p-7"
               >
-                {isFeatured && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-5 right-6 font-serif text-6xl leading-none text-white/15 select-none"
-                  >
-                    &rdquo;
-                  </span>
-                )}
-
                 <div>
                   <div className="flex items-center gap-1">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
                         className={
-                          isFeatured
-                            ? i < review.rating
-                              ? "h-4 w-4 fill-white text-white"
-                              : "h-4 w-4 text-white/30"
-                            : i < review.rating
-                              ? "h-4 w-4 fill-[#0F7A52] text-[#0F7A52]"
-                              : "h-4 w-4 text-[#0F7A52]/25"
+                          i < review.rating
+                            ? "h-4 w-4 fill-[#0F7A52] text-[#0F7A52]"
+                            : "h-4 w-4 text-[#0F7A52]/25"
                         }
                       />
                     ))}
                   </div>
 
-                  <p
-                    className={
-                      isFeatured
-                        ? "mt-5 text-sm leading-relaxed italic text-white/95 sm:text-[15px]"
-                        : "mt-5 text-sm leading-relaxed italic text-text-secondary sm:text-[15px]"
-                    }
-                  >
+                  <p className="mt-4 text-sm leading-relaxed text-text-secondary">
                     &ldquo;{isBn ? review.bnComment : review.comment}&rdquo;
                   </p>
                 </div>
 
-                <div className="mt-7 flex items-center gap-3.5">
-                  <div
-                    className={
-                      isFeatured
-                        ? "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 text-xs font-bold text-white"
-                        : "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0F7A52]/10 text-xs font-bold text-[#0F7A52]"
-                    }
-                  >
+                <div className="mt-6 flex items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0F7A52]/10 text-xs font-bold text-[#0F7A52]">
                     {initials}
                   </div>
                   <div>
-                    <p
-                      className={
-                        isFeatured
-                          ? "font-heading text-sm font-bold text-white"
-                          : "font-heading text-sm font-bold text-text-primary"
-                      }
-                    >
+                    <p className="font-heading text-sm font-bold text-text-primary">
                       {isBn ? review.bnName : review.name}
                     </p>
-                    <p
-                      className={
-                        isFeatured
-                          ? "text-xs text-white/80"
-                          : "text-xs text-[#0F7A52]"
-                      }
-                    >
+                    <p className="text-xs text-[#0F7A52]">
                       {isBn ? review.bnService : review.service}
                     </p>
                   </div>

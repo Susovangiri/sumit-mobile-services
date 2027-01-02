@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   Clock,
   ExternalLink,
@@ -61,88 +62,131 @@ export function ContactPageClient() {
               </div>
             </div>
 
-            {/* Right: Contact Info Card */}
-            <div className="glass-card flex flex-col justify-between rounded-3xl p-7 sm:p-9">
-              <div>
-                <span className="text-xs font-semibold tracking-widest text-neon-highlight uppercase">
-                  {isBn ? "সরাসরি যোগাযোগ" : "Get In Touch"}
-                </span>
-                <h2 className="mt-2 font-heading text-2xl font-bold text-text-primary sm:text-3xl">
-                  {isBn
-                    ? "সুমিত মোবাইল সার্ভিসেস"
-                    : BUSINESS_INFO.name}
-                </h2>
+            {/* Right: Contact Info Card with Full-Box Storefront Banner */}
+            <div className="relative overflow-hidden rounded-3xl border border-emerald-950/10 bg-white shadow-xl">
+              <Image
+                src="/images/hero/Modern Mobile Storefront Banner.png"
+                alt="Sumit Mobile Services Storefront"
+                fill
+                loading="eager"
+                unoptimized
+                className="object-cover object-right"
+              />
+              <div className="relative z-10 flex h-full flex-col justify-between bg-gradient-to-r from-white/95 via-white/85 to-transparent p-6 sm:max-w-[62%] sm:bg-none sm:p-8">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B4F39] px-3.5 py-1 text-[11px] font-semibold text-white">
+                    <MapPin className="h-3.5 w-3.5" />
+                    {isBn ? "যোগাযোগের তথ্য" : "Contact Information"}
+                  </span>
 
-                <div className="mt-6 space-y-5 text-sm text-text-secondary">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
-                    <div>
-                      <p className="font-semibold text-text-primary">
-                        {isBn ? "ঠিকানা" : "Address"}
-                      </p>
-                      <p className="mt-0.5">{BUSINESS_INFO.address.full}</p>
+                  <h2 className="mt-4 font-heading text-2xl font-bold text-[#0B2219] sm:text-3xl">
+                    {isBn ? (
+                      <>
+                        আমাদের{" "}
+                        <span className="text-[#0F7A52]">সার্ভিস সেন্টার</span>
+                      </>
+                    ) : (
+                      <>
+                        Visit Our{" "}
+                        <span className="text-[#0F7A52]">Service Center</span>
+                      </>
+                    )}
+                  </h2>
+
+                  <p className="mt-2 text-xs leading-relaxed text-[#4B6358] sm:text-sm">
+                    {isBn
+                      ? "যেকোনো প্রশ্ন, সাপোর্ট বা সার্ভিস সংক্রান্ত সহায়তার জন্য আমাদের সাথে যোগাযোগ করুন।"
+                      : "Get in touch with us for any query, support or service related assistance."}
+                  </p>
+
+                  <div className="mt-5 space-y-3.5 text-xs text-[#4B6358] sm:text-sm">
+                    <div className="flex items-start gap-3">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[#0B4F39]">
+                        <MapPin className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <p className="font-semibold text-[#0F7A52]">
+                          {isBn ? "আমাদের ঠিকানা" : "Our Address"}
+                        </p>
+                        <p className="mt-0.5 text-xs leading-relaxed">
+                          {BUSINESS_INFO.address.full}
+                        </p>
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="flex items-start gap-3">
-                    <Phone className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
-                    <div>
-                      <p className="font-semibold text-text-primary">
-                        {isBn ? "ফোন" : "Phone"}
-                      </p>
-                      <a
-                        href={formatPhoneHref(BUSINESS_INFO.phones.primary)}
-                        className="mt-0.5 block hover:text-text-primary"
-                      >
-                        {BUSINESS_INFO.phones.primary}
-                      </a>
+                    <div className="flex items-start gap-3">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[#0B4F39]">
+                        <Phone className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <p className="font-semibold text-[#0F7A52]">
+                          {isBn ? "ফোন" : "Phone"}
+                        </p>
+                        <a
+                          href={formatPhoneHref(BUSINESS_INFO.phones.primary)}
+                          className="mt-0.5 block text-xs hover:text-[#0B2219]"
+                        >
+                          {BUSINESS_INFO.phones.primary}
+                        </a>
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="flex items-start gap-3">
-                    <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
-                    <div>
-                      <p className="font-semibold text-text-primary">
-                        {isBn ? "ইমেইল" : "Email"}
-                      </p>
-                      <a
-                        href={`mailto:${BUSINESS_INFO.email}`}
-                        className="mt-0.5 block hover:text-text-primary"
-                      >
-                        {BUSINESS_INFO.email}
-                      </a>
+                    <div className="flex items-start gap-3">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[#0B4F39]">
+                        <Mail className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <p className="font-semibold text-[#0F7A52]">
+                          {isBn ? "ইমেইল" : "Email"}
+                        </p>
+                        <a
+                          href={`mailto:${BUSINESS_INFO.email}`}
+                          className="mt-0.5 block text-xs break-all hover:text-[#0B2219]"
+                        >
+                          {BUSINESS_INFO.email}
+                        </a>
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="flex items-start gap-3">
-                    <Clock className="mt-0.5 h-5 w-5 shrink-0 text-accent-primary" />
-                    <div>
-                      <p className="font-semibold text-text-primary">
-                        {isBn ? "দোকানের সময়" : "Shop Hours"}
-                      </p>
-                      <p className="mt-0.5">
-                        {t(UI_TEXT.weekdaysHours, lang)}
-                      </p>
-                      <p className="mt-0.5">{t(UI_TEXT.sundayHours, lang)}</p>
+                    <div className="flex items-start gap-3">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[#0B4F39]">
+                        <Clock className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <p className="font-semibold text-[#0F7A52]">
+                          {isBn ? "দোকানের সময়" : "Shop Hours"}
+                        </p>
+                        <p className="mt-0.5 text-xs">
+                          {t(UI_TEXT.weekdaysHours, lang)}
+                        </p>
+                        <p className="mt-0.5 text-xs">
+                          {t(UI_TEXT.sundayHours, lang)}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <ButtonLink href={whatsappUrl} external variant="primary" size="lg">
-                  <MessageCircle className="h-4 w-4" />
-                  {t(UI_TEXT.whatsapp, lang)}
-                </ButtonLink>
-                <ButtonLink
-                  href={BUSINESS_INFO.maps.searchUrl}
-                  external
-                  variant="outline"
-                  size="lg"
-                >
-                  <ExternalLink className="h-4 w-4" />
-                  {t(UI_TEXT.directions, lang)}
-                </ButtonLink>
+                <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                  <ButtonLink
+                    href={whatsappUrl}
+                    external
+                    variant="primary"
+                    size="sm"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    {t(UI_TEXT.whatsapp, lang)}
+                  </ButtonLink>
+                  <ButtonLink
+                    href={BUSINESS_INFO.maps.searchUrl}
+                    external
+                    variant="outline"
+                    size="sm"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    {t(UI_TEXT.directions, lang)}
+                  </ButtonLink>
+                </div>
               </div>
             </div>
           </div>
@@ -152,7 +196,7 @@ export function ContactPageClient() {
             <iframe
               title="Sumit Mobile Services Shyambazar Map"
               src="https://www.google.com/maps?q=Sumit+Mobile+Services+Shyambazar+Kolkata&output=embed"
-              loading="lazy"
+              loading="eager"
               referrerPolicy="no-referrer-when-downgrade"
               className="h-[360px] w-full border-0 sm:h-[420px]"
             />

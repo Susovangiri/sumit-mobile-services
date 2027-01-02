@@ -108,7 +108,7 @@ export function Navbar() {
                 "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-all sm:px-3 sm:py-1.5",
                 lang === "en"
                   ? "bg-[#2D493B] text-[#F3EADB] shadow-xs"
-                  : "text-[#0B2219] hover:bg-[#2D493B]/10"
+                  : "text-[#0B2219] hover:bg-[#2D493B]/10",
               )}
             >
               <span>English</span>
@@ -121,19 +121,23 @@ export function Navbar() {
                 "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-all sm:px-3 sm:py-1.5",
                 lang === "bn"
                   ? "bg-[#2D493B] text-[#F3EADB] shadow-xs"
-                  : "text-[#0B2219] hover:bg-[#2D493B]/10"
+                  : "text-[#0B2219] hover:bg-[#2D493B]/10",
               )}
             >
               <span>বাংলা</span>
             </button>
           </div>
 
-          <Link
-            href="/book-repair"
-            className="hidden rounded-full bg-[#2D493B] px-5 py-2 text-sm font-semibold text-[#F3EADB] shadow-sm transition-opacity hover:opacity-90 lg:inline-flex"
-          >
-            {t(UI_TEXT.bookRepair, lang)}
-          </Link>
+          <span className="hidden lg:inline-flex">
+            <span className="conic-beam-wrap">
+              <Link
+                href="/book-repair"
+                className="btn-3d-bevel rounded-full px-5 py-2 text-sm font-semibold text-[#F3EADB]"
+              >
+                {t(UI_TEXT.bookRepair, lang)}
+              </Link>
+            </span>
+          </span>
 
           <button
             type="button"

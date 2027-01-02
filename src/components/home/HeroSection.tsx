@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Phone } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import { formatPhoneHref } from "@/lib/utils";
@@ -37,16 +38,23 @@ export function HeroSection() {
           </h1>
 
           <div className="mt-8 hidden flex-wrap items-center gap-3.5 md:flex">
-            <ButtonLink href="/book-repair" variant="primary" size="lg">
-              {t(UI_TEXT.bookARepair, lang)}
-            </ButtonLink>
-            <a
-              href={formatPhoneHref(BUSINESS_INFO.phones.primary)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF5E00] px-6 py-3.5 text-base font-semibold text-[#FFFFFF] shadow-lg shadow-[#FF5E00]/45 transition-opacity hover:opacity-95"
-            >
-              <Phone className="h-4 w-4" />
-              {BUSINESS_INFO.phones.primary}
-            </a>
+            <span className="conic-beam-wrap">
+              <Link
+                href="/book-repair"
+                className="btn-3d-bevel inline-flex items-center justify-center rounded-full px-6 py-3.5 text-base font-semibold text-[#F3EADB]"
+              >
+                {t(UI_TEXT.bookARepair, lang)}
+              </Link>
+            </span>
+            <span className="conic-beam-wrap">
+              <a
+                href={formatPhoneHref(BUSINESS_INFO.phones.primary)}
+                className="btn-3d-bevel inline-flex items-center justify-center gap-2 rounded-full !bg-none !bg-[#FF5E00] px-6 py-3.5 text-base font-semibold text-[#FFFFFF] shadow-lg shadow-[#FF5E00]/45"
+              >
+                <Phone className="h-4 w-4" />
+                {BUSINESS_INFO.phones.primary}
+              </a>
+            </span>
           </div>
 
           <div className="mt-6 inline-flex flex-wrap items-center gap-3 rounded-2xl border border-[rgba(45,73,59,0.2)] bg-bg-card/80 px-4 py-2.5 text-sm text-text-secondary backdrop-blur-md">

@@ -111,7 +111,7 @@ export function LocationSection() {
               title="Sumit Mobile Services Shyambazar Location"
               src={BUSINESS_INFO.maps.embedUrl}
               className="h-full min-h-[340px] w-full border-0"
-              loading="lazy"
+              loading="eager"
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
