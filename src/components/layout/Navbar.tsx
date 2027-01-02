@@ -53,16 +53,20 @@ export function Navbar() {
         <Link
           href="/"
           onClick={handleHomeClick}
-          className="flex items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-highlight"
+          className="flex flex-col items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-highlight"
         >
           <Image
-            src="/images/logo/Sumit Mobile Green Wave Logo.png"
-            alt="Sumit Mobile Services"
+            src="/images/logo/Sumit Mobile Green Wi-Fi Logo.png"
+            alt="Sumit Mobile Private Limited"
             width={260}
             height={56}
             priority
-            className="h-12 w-auto max-w-[220px] object-contain brightness-110 contrast-110 sm:h-14 sm:max-w-[260px]"
+            className="h-9 w-auto max-w-[140px] object-contain brightness-110 contrast-110 sm:h-11 sm:max-w-[200px] lg:h-12 lg:max-w-[240px]"
           />
+          <span className="-mt-2.5 flex w-full justify-center gap-2.5 text-[9px] font-bold tracking-wider text-[#2D493B] uppercase sm:text-[10.5px] lg:text-[11px]">
+            <span>PRIVATE</span>
+            <span>LIMITED</span>
+          </span>
         </Link>
 
         <nav className="hidden items-center lg:flex" aria-label="Main">

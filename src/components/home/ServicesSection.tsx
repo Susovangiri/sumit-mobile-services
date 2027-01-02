@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowRight, Wrench } from "lucide-react";
 import { SERVICES } from "@/data/services";
 import { Reveal } from "@/components/animations/Reveal";
@@ -12,7 +13,14 @@ import { UI_TEXT, SERVICES_BN, t } from "@/data/translations";
 
 export function ServicesSection() {
   const { lang, isBn } = useLanguage();
+  const router = useRouter();
   const [page, setPage] = useState(0);
+
+  useEffect(() => {
+    SERVICES.forEach((s) => {
+      router.prefetch(`/services/${s.slug}`);
+    });
+  }, [router]);
   const perPage = 4;
   const totalPages = Math.ceil(SERVICES.length / perPage);
   const visibleServices = SERVICES.slice(
@@ -62,6 +70,7 @@ export function ServicesSection() {
                   {/* Top Image + Curved Green/White Wave */}
                   <Link
                     href={`/services/${service.slug}`}
+                    prefetch={true}
                     className="relative block h-44 w-full overflow-hidden sm:h-48"
                   >
                     <Image
@@ -116,6 +125,7 @@ export function ServicesSection() {
                 <div className="px-5 pt-3 pb-6 text-center">
                   <Link
                     href={`/services/${service.slug}`}
+                    prefetch={true}
                     className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0B4F39] px-5 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#063A2A]"
                   >
                     {t(UI_TEXT.learnMore, lang)}

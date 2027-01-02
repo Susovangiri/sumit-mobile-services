@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle, Star } from "lucide-react";
+import { MapPin, MessageCircle, Star } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import { formatWhatsAppUrl } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -78,7 +78,7 @@ const SAMPLE_REVIEWS = [
 export function ReviewsPageClient() {
   const { isBn } = useLanguage();
   const whatsappUrl = formatWhatsAppUrl(
-    "Hello Sumit Mobile Services, I would like to share feedback or enquire about a repair."
+    "Hello Sumit Mobile Private Limited, I would like to share feedback or enquire about a repair."
   );
 
   return (
@@ -276,7 +276,7 @@ export function ReviewsPageClient() {
               ? "“আপনার ডিভাইস সৎ ও চিপ-লেভেল যত্ন পাওয়ার যোগ্য।”"
               : "“Your device deserves honest, chip-level care.”"}
           </p>
-          <div className="mt-5 flex justify-center">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3.5">
             <ButtonLink
               href={whatsappUrl}
               external
@@ -287,6 +287,15 @@ export function ReviewsPageClient() {
               {isBn
                 ? "হোয়াটসঅ্যাপে আপনার রিভিউ শেয়ার করুন"
                 : "Share Your Review on WhatsApp"}
+            </ButtonLink>
+            <ButtonLink
+              href="https://www.google.com/maps/place/Sumit+Mobile+Services/@22.6024097,88.3730101,18z/data=!4m18!1m9!3m8!1s0x3a027760ee4b6a71:0x367869866b68262f!2sSumit+Mobile+Services!8m2!3d22.6015158!4d88.3720901!9m1!1b1!16s%2Fg%2F11qmr7xdxl!3m7!1s0x3a027760ee4b6a71:0x367869866b68262f!8m2!3d22.6015158!4d88.3720901!9m1!1b1!16s%2Fg%2F11qmr7xdxl?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+              external
+              variant="outline"
+              size="lg"
+            >
+              <MapPin className="h-4 w-4" />
+              {isBn ? "গুগল ম্যাপে রিভিউ দিন" : "Review on Google Maps"}
             </ButtonLink>
           </div>
         </div>

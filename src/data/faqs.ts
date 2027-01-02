@@ -4,7 +4,7 @@ export const FAQS: FAQItem[] = [
   {
     id: "location",
     category: "Visit & Location",
-    question: "Where is Sumit Mobile Services located in Shyambazar?",
+    question: "Where is Sumit Mobile Private Limited located in Shyambazar?",
     answer:
       "We are located at 1/1 Brindaban Pal Lane, 1st Floor, Near Shyambazar Metro Gate No. 2, Shyambazar 5 Point Crossing, Kolkata, West Bengal – 700004.",
   },

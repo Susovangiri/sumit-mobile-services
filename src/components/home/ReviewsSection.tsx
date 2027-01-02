@@ -20,7 +20,7 @@ export function ReviewsSection() {
               <div className="relative aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl border-2 border-[#10B981]/30 bg-white shadow-xl">
                 <Image
                   src="/images/hero/Modern Electronics Portrait in Tilted Frame.png"
-                  alt="Happy customer at Sumit Mobile Services"
+                  alt="Happy customer at Sumit Mobile Private Limited"
                   fill
                   loading="lazy"
                   unoptimized

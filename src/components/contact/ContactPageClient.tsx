@@ -18,7 +18,7 @@ import { UI_TEXT, t } from "@/data/translations";
 export function ContactPageClient() {
   const { lang, isBn } = useLanguage();
   const whatsappUrl = formatWhatsAppUrl(
-    "Hello Sumit Mobile Services, I would like to get in touch regarding a repair."
+    "Hello Sumit Mobile Private Limited, I would like to get in touch regarding a repair."
   );
 
   return (
@@ -46,13 +46,13 @@ export function ContactPageClient() {
                 <p className="text-xs text-text-secondary sm:text-sm">
                   {isBn
                     ? "সুমিত মোবাইল সার্ভিসেস — শ্যামবাজার, কলকাতা"
-                    : "Sumit Mobile Services — Shyambazar, Kolkata"}
+                    : "Sumit Mobile Private Limited — Shyambazar, Kolkata"}
                 </p>
               </div>
               <div className="min-h-[360px] w-full flex-1 overflow-hidden rounded-2xl border border-[rgba(45,73,59,0.2)] bg-bg-card">
                 <iframe
                   src="https://www.youtube.com/embed/zToP1U7rIoU?si=ZyL3xyb3Ag4Ppo2A&rel=0"
-                  title="Sumit Mobile Services Repair Lab"
+                  title="Sumit Mobile Private Limited Repair Lab"
                   loading="eager"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -66,7 +66,7 @@ export function ContactPageClient() {
             <div className="relative overflow-hidden rounded-3xl border border-emerald-950/10 bg-white shadow-xl">
               <Image
                 src="/images/hero/Modern Mobile Storefront Banner.png"
-                alt="Sumit Mobile Services Storefront"
+                alt="Sumit Mobile Private Limited Storefront"
                 fill
                 loading="eager"
                 unoptimized
@@ -194,7 +194,7 @@ export function ContactPageClient() {
           {/* Bottom Full-Width Map */}
           <div className="mt-10 overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.2)] bg-bg-card shadow-sm">
             <iframe
-              title="Sumit Mobile Services Shyambazar Map"
+              title="Sumit Mobile Private Limited Shyambazar Map"
               src="https://www.google.com/maps?q=Sumit+Mobile+Services+Shyambazar+Kolkata&output=embed"
               loading="eager"
               referrerPolicy="no-referrer-when-downgrade"

@@ -104,11 +104,11 @@ export function LocationSection() {
               rel="noopener noreferrer"
               className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-lg bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#1a73e8] shadow-md transition-colors hover:bg-slate-50"
             >
-              Sumit Mobile Services, Shyambazar
+              Sumit Mobile Private Limited, Shyambazar
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <iframe
-              title="Sumit Mobile Services Shyambazar Location"
+              title="Sumit Mobile Private Limited Shyambazar Location"
               src={BUSINESS_INFO.maps.embedUrl}
               className="h-full min-h-[340px] w-full border-0"
               loading="eager"

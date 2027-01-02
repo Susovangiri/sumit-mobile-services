@@ -10,7 +10,7 @@ import { UI_TEXT, t } from "@/data/translations";
 export function FinalCtaSection() {
   const { lang } = useLanguage();
   const whatsappUrl = formatWhatsAppUrl(
-    "Hello Sumit Mobile Services, I need help with a mobile/laptop repair.",
+    "Hello Sumit Mobile Private Limited, I need help with a mobile/laptop repair.",
   );
 
   return (

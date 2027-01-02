@@ -35,7 +35,7 @@ export function BookingForm() {
       form.serviceSlug;
 
     const message = [
-      "Hello Sumit Mobile Services, I would like to enquire about a repair:",
+      "Hello Sumit Mobile Private Limited, I would like to enquire about a repair:",
       `Name: ${form.name.trim()}`,
       `Phone: ${form.phone.trim()}`,
       `Device Type: ${form.deviceType}`,

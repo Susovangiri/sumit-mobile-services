@@ -49,7 +49,7 @@ export function TrustStats() {
                 radius={16}
                 thickness={2}
                 glow={0.9}
-                duration={8}
+                duration={14}
                 className="w-full !justify-start !p-4 backdrop-blur-md"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3EADB]/15 text-[#F3EADB]">

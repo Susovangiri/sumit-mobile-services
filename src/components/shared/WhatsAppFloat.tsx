@@ -6,7 +6,7 @@ import { formatPhoneHref, formatWhatsAppUrl } from "@/lib/utils";
 
 export function WhatsAppFloat() {
   const whatsappUrl = formatWhatsAppUrl(
-    "Hello Sumit Mobile Services, I would like to enquire about a device repair."
+    "Hello Sumit Mobile Private Limited, I would like to enquire about a device repair."
   );
 
   return (

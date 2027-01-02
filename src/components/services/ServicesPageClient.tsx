@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { SERVICES } from "@/data/services";
 import { useLanguage } from "@/context/LanguageContext";
@@ -9,6 +11,13 @@ import { SERVICES_BN } from "@/data/translations";
 
 export function ServicesPageClient() {
   const { isBn } = useLanguage();
+  const router = useRouter();
+
+  useEffect(() => {
+    SERVICES.forEach((s) => {
+      router.prefetch(`/services/${s.slug}`);
+    });
+  }, [router]);
 
   const getTitle = (slug: string, fallback: string) =>
     isBn && SERVICES_BN[slug] ? SERVICES_BN[slug].title : fallback;

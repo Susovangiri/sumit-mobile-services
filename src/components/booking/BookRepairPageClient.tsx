@@ -17,7 +17,7 @@ export function BookRepairPageClient() {
         {/* Desktop Full-Bleed Background */}
         <Image
           src="/images/hero/repair-hero.png"
-          alt="Book a Repair at Sumit Mobile Services"
+          alt="Book a Repair at Sumit Mobile Private Limited"
           fill
           priority
           loading="eager"
@@ -54,7 +54,7 @@ export function BookRepairPageClient() {
             <div className="relative my-6 overflow-hidden rounded-2xl border border-[rgba(45,73,59,0.16)] md:hidden">
               <Image
                 src="/images/hero/repair-hero.png"
-                alt="Book a Repair at Sumit Mobile Services"
+                alt="Book a Repair at Sumit Mobile Private Limited"
                 width={800}
                 height={600}
                 priority

@@ -11,7 +11,7 @@ import { NAV_LABELS, SERVICES_BN, UI_TEXT, t } from "@/data/translations";
 export function Footer() {
   const { lang, isBn } = useLanguage();
   const whatsappUrl = formatWhatsAppUrl(
-    "Hello Sumit Mobile Services, I would like to enquire about a device repair.",
+    "Hello Sumit Mobile Private Limited, I would like to enquire about a device repair.",
   );
 
   return (
@@ -28,6 +28,7 @@ export function Footer() {
                 <li key={service.slug}>
                   <Link
                     href={`/services/${service.slug}`}
+                    prefetch={true}
                     className="transition-colors hover:text-[#4ADE80]"
                   >
                     {isBn && SERVICES_BN[service.slug]
@@ -128,7 +129,7 @@ export function Footer() {
               href="https://www.youtube.com/@sumitmobileservice"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Sumit Mobile Services on YouTube"
+              aria-label="Sumit Mobile Private Limited on YouTube"
               className="inline-flex items-center gap-2 hover:text-[#FAF3E8]"
             >
               <svg
@@ -145,7 +146,7 @@ export function Footer() {
               href="https://www.facebook.com/SUMITMOBILESALESANDSERVICE/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Sumit Mobile Services on Facebook"
+              aria-label="Sumit Mobile Private Limited on Facebook"
               className="inline-flex items-center gap-2 hover:text-[#FAF3E8]"
             >
               <svg
@@ -162,7 +163,7 @@ export function Footer() {
               href="https://www.instagram.com/sumitmobile_service?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw=="
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Sumit Mobile Services on Instagram"
+              aria-label="Sumit Mobile Private Limited on Instagram"
               className="inline-flex items-center gap-2 hover:text-[#FAF3E8]"
             >
               <svg

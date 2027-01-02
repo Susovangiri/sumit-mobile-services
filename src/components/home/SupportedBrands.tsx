@@ -29,7 +29,8 @@ export function SupportedBrands() {
         </p>
       </div>
 
-      <div className="relative overflow-hidden">
+      <div className="container-shell">
+        <div className="relative overflow-hidden">
         <div className="animate-marquee-ltr items-center gap-8 sm:gap-12">
           {track.map((brand, idx) => (
             <div
@@ -45,6 +46,7 @@ export function SupportedBrands() {
               />
             </div>
           ))}
+        </div>
         </div>
       </div>
     </section>

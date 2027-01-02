@@ -11,27 +11,27 @@ import { useLanguage } from "@/context/LanguageContext";
 const BASE_GALLERY_IMAGES = [
   {
     src: "/images/gallery/1.jpg",
-    alt: "Sumit Mobile Services repair bench 1",
+    alt: "Sumit Mobile Private Limited repair bench 1",
   },
   {
     src: "/images/gallery/2.jpg",
-    alt: "Sumit Mobile Services repair bench 2",
+    alt: "Sumit Mobile Private Limited repair bench 2",
   },
   {
     src: "/images/gallery/3.jpg",
-    alt: "Sumit Mobile Services repair bench 3",
+    alt: "Sumit Mobile Private Limited repair bench 3",
   },
   {
     src: "/images/gallery/4.jpg",
-    alt: "Sumit Mobile Services repair bench 4",
+    alt: "Sumit Mobile Private Limited repair bench 4",
   },
   {
     src: "/images/gallery/5.webp",
-    alt: "Sumit Mobile Services repair bench 5",
+    alt: "Sumit Mobile Private Limited repair bench 5",
   },
   {
     src: "/images/gallery/914466959_1157051533498124_5631553533731761222_n.jpg",
-    alt: "Sumit Mobile Services Shyambazar workshop",
+    alt: "Sumit Mobile Private Limited Shyambazar workshop",
   },
 ];
 
@@ -133,7 +133,7 @@ export function AboutPageClient() {
             <div className="relative w-full overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.2)] bg-white shadow-lg">
               <Image
                 src="/images/About/about-hero.png"
-                alt="Sumit Mobile Services repair bench in Shyambazar, Kolkata"
+                alt="Sumit Mobile Private Limited repair bench in Shyambazar, Kolkata"
                 width={1000}
                 height={1000}
                 priority
@@ -203,7 +203,7 @@ export function AboutPageClient() {
               <div className="relative mt-6 min-h-[260px] flex-1 overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.18)] shadow-md">
                 <Image
                   src="/images/About/why-choose-us.png"
-                  alt="Sumit Mobile Services repair bench"
+                  alt="Sumit Mobile Private Limited repair bench"
                   fill
                   loading="lazy"
                   unoptimized

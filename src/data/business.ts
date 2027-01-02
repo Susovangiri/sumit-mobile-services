@@ -1,7 +1,7 @@
 import { NavLinkItem } from "@/types";
 
 export const BUSINESS_INFO = {
-  name: "Sumit Mobile Services",
+  name: "Sumit Mobile Private Limited",
   aka: "Sumit Mobile Sales & Service",
   tagline: "Precision Mobile & Laptop Repair in Shyambazar, Kolkata",
   address: {

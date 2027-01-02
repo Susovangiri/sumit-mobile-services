@@ -18,7 +18,7 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
   const processSteps =
     isBn && bnDetails ? bnDetails.processSteps : service.processSteps;
   const whatsappUrl = formatWhatsAppUrl(
-    `Hello Sumit Mobile Services, I need help with ${service.title}.`
+    `Hello Sumit Mobile Private Limited, I need help with ${service.title}.`
   );
 
   return (
