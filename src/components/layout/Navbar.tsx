@@ -25,7 +25,8 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const isTransparent = pathname === "/" && !scrolled && !mobileOpen;
+  const isTransparent =
+    (pathname === "/" || pathname === "/services") && !scrolled && !mobileOpen;
 
   const activeNavValue =
     NAV_LINKS.find((link) =>

@@ -130,19 +130,20 @@ export function AboutPageClient() {
           </div>
 
           <div className="relative lg:col-span-6">
-            <div className="relative h-[460px] w-full overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.2)] shadow-lg sm:h-[600px]">
+            <div className="relative w-full overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.2)] bg-white shadow-lg">
               <Image
-                src="/images/gallery/914466959_1157051533498124_5631553533731761222_n.jpg"
+                src="/images/About/about-hero.png"
                 alt="Sumit Mobile Services repair bench in Shyambazar, Kolkata"
-                fill
+                width={1000}
+                height={1000}
                 priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                quality={95}
-                className="object-cover"
+                loading="eager"
+                unoptimized
+                className="h-auto w-full object-contain"
               />
             </div>
 
-            <div className="absolute top-5 left-3 inline-flex items-center gap-2 rounded-2xl border border-[rgba(45,73,59,0.18)] bg-[#F3EADB]/95 px-4 py-2.5 text-xs font-semibold text-text-primary shadow-md backdrop-blur-md sm:-left-4">
+            <div className="absolute bottom-5 left-3 inline-flex items-center gap-2 rounded-2xl border border-[rgba(45,73,59,0.18)] bg-[#F3EADB]/95 px-4 py-2.5 text-xs font-semibold text-text-primary shadow-md backdrop-blur-md sm:-left-4">
               <Wrench className="h-4 w-4 text-[#2D493B]" />
               <span>
                 {isBn ? "দক্ষ টেকনিশিয়ান" : "Professional Technician"}
@@ -201,9 +202,11 @@ export function AboutPageClient() {
               </div>
               <div className="relative mt-6 min-h-[260px] flex-1 overflow-hidden rounded-3xl border border-[rgba(45,73,59,0.18)] shadow-md">
                 <Image
-                  src="/images/gallery/4.jpg"
+                  src="/images/About/why-choose-us.png"
                   alt="Sumit Mobile Services repair bench"
                   fill
+                  loading="lazy"
+                  unoptimized
                   className="object-cover"
                 />
               </div>

@@ -25,18 +25,35 @@ export function ServicesPageClient() {
   const learnMoreText = isBn ? "বিস্তারিত দেখুন" : "Learn more";
 
   return (
-    <section className="scroll-mt-20 bg-bg-primary pt-6 pb-16 sm:pt-8 sm:pb-20">
-      <div className="container-shell">
-        <div className="mx-auto max-w-2xl text-center">
-          <h1 className="text-4xl font-bold text-text-primary sm:text-5xl">
-            {isBn ? "আমাদের রিপেয়ার সার্ভিসসমূহ" : "Our Repair Services"}
-          </h1>
-          <p className="mt-3 text-base text-text-secondary sm:text-lg">
-            {isBn
-              ? "শ্যামবাজার, কলকাতায় সম্পূর্ণ স্মার্টফোন, মাদারবোর্ড এবং ল্যাপটপ হার্ডওয়্যার রিপেয়ার সমাধান।"
-              : "Complete smartphone, motherboard, and laptop hardware repair solutions in Shyambazar, Kolkata."}
-          </p>
+    <div className="bg-bg-primary">
+      {/* Full-Width & Full-Height Video Hero Section (starts below header) */}
+      <section className="relative -mt-16 flex min-h-[100svh] items-end overflow-hidden bg-bg-primary pb-8 sm:pb-12">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="absolute inset-0 h-full w-full object-cover object-top"
+        >
+          <source src="/images/hero/service hero.mp4" type="video/mp4" />
+        </video>
+        <div className="container-shell relative z-10">
+          <div className="ml-auto max-w-xl rounded-2xl bg-[#F3EADB]/45 p-5 text-left backdrop-blur-xs sm:p-6">
+            <h1 className="text-3xl font-bold text-[#0B2219] sm:text-5xl">
+              {isBn ? "আমাদের রিপেয়ার সার্ভিসসমূহ" : "Our Repair Services"}
+            </h1>
+            <p className="mt-3 text-sm font-medium text-[#2D493B] sm:text-base">
+              {isBn
+                ? "শ্যামবাজার, কলকাতায় সম্পূর্ণ স্মার্টফোন, মাদারবোর্ড এবং ল্যাপটপ হার্ডওয়্যার রিপেয়ার সমাধান।"
+                : "Complete smartphone, motherboard, and laptop hardware repair solutions in Shyambazar, Kolkata."}
+            </p>
+          </div>
         </div>
+      </section>
+
+      <section className="scroll-mt-20 bg-bg-primary pt-10 pb-16 sm:pt-12 sm:pb-20">
+        <div className="container-shell">
 
         {/* Bento Grid */}
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
@@ -279,7 +296,8 @@ export function ServicesPageClient() {
             </Link>
           </article>
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
   );
 }
